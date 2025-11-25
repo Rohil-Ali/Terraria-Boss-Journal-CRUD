@@ -1,0 +1,143 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Boss;
+use Illuminate\Http\Request;
+
+class BossController extends Controller
+{
+    function index(Request $request)
+    {
+        // validation for search input
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z\s]+$/']
+        ], [
+            'search.regex' => 'The search term must contain only letters and spaces.',
+            'search.max' => 'The search term cannot exceed 100 characters.'
+        ]);
+
+        $search = $validated['search'] ?? null;
+        return view('bosses.index', ['bosses' => $this->getBosses($search), 'search' => $search]);
+    }
+
+    function create()
+    {
+        return view('bosses.create');
+    }
+ 
+    function about()
+    {
+        return view('bosses.about');
+    }
+
+    function store(Request $request)
+    {
+        // validating inputted data from form
+        $validatedData = $this->validateBossData($request);
+        $boss = new Boss();
+        $this->addDataToBoss($boss, $validatedData);
+        return redirect('/bosses')->with('Success', 'Boss added to your journal successfully!');
+    }
+
+    function show($id)
+    {
+        $boss = Boss::find($id);
+        return view('bosses.show', ['boss' => $boss]);
+    }
+
+    function edit($id)
+    {
+        $boss = Boss::find($id);
+        return view('bosses.edit', ['boss' => $boss]);
+    }
+
+    function update(Request $request, $id)
+    {
+        $validatedData = $this->validateBossData($request);
+        $boss = Boss::find($id);
+        $this->addDataToBoss($boss, $validatedData);
+
+        return redirect('/bosses/' . $boss->id)->with('Success', 'Boss updated successfully!');
+    }
+
+    function delete($id)
+    {
+        $boss = Boss::destroy($id);
+        return redirect('/bosses')->with('Success', 'Boss deleted successfully!');
+    }
+
+    // ===================================================
+    // HELPER FUNCTIONS
+    // ===================================================
+    // validation function for boss input data
+    private function validateBossData(Request $request)
+    {
+        $validatedData = $request->validate([
+            'boss_name' => ['required', 'string', 'max:100', 'regex:/^[A-Za-z\s]+$/'],
+            'biome' => [
+                'required',
+                'string',
+                'in:forest,desert,snow,jungle,corruption,crimson,hallow,ocean,underground,cavern,mushroom,underground-desert,underworld,dungeon,temple,meteor,sky,event-bloodmoon,event-solar-eclipse,event-pumpkin-moon,event-frost-moon,event-martian-madness'
+            ],
+            'boss_health' => ['required', 'integer', 'min:1', 'max:1000000'],
+            'notes' => ['nullable', 'string', 'max:1000', 'regex:/^[A-Za-z0-9\s\'\-,.]+$/'],
+            'defeated' => ['nullable', 'boolean']
+        ], [
+            // Validation messages
+            // Boss Name
+            'boss_name.required' => 'Please enter a boss name.',
+            'boss_name.regex' => 'The boss name must contain only letters and spaces.',
+            'boss_name.max' => 'The boss name cannot exceed 100 characters.',
+
+            // Biome
+            'biome.required' => 'Please select a biome.',
+            'biome.in' => 'The selected biome is invalid.',
+
+            // Boss Health
+            'boss_health.required' => 'Please enter the boss’s health value.',
+            'boss_health.integer' => 'The boss health must be a whole number.',
+            'boss_health.min' => 'The boss health must be at least 1.',
+            'boss_health.max' => 'The boss health cannot exceed 1,000,000.',
+
+            // Notes
+            'notes.regex' => 'Notes may only contain letters, numbers, spaces, apostrophes, commas, hyphens, and periods.',
+            'notes.max' => 'Notes cannot exceed 1000 characters.',
+        ]);
+
+        // handles unchecked checkboxes. if it doesnt exist in request, then it is created and set to false.
+        $validatedData['defeated'] = $request->has('defeated');
+
+        return $validatedData;
+    }
+
+    // adds validated data to boss model
+    private function addDataToBoss($boss, $validatedData)
+    {
+        $boss->boss_name = $validatedData['boss_name'];
+        $boss->biome = $validatedData['biome'];
+        $boss->boss_health = $validatedData['boss_health'];
+        $boss->notes = $validatedData['notes'] ?? null;
+        $boss->defeated = $validatedData['defeated'];
+        $boss->save();
+    }
+ 
+    // gets the bosses and paginates them. 
+    private function getBosses($search)
+    {
+        $perPage = 7;
+
+        if ($search)
+        {
+            $bosses = Boss::where('boss_name', 'like', "%$search%")
+            ->orderBy('boss_name', 'asc')
+            ->paginate($perPage)
+            ->appends(['search' => $search]); //note for self: ensures that the filter still applies when chaning pages
+        }
+        else
+        {
+            $bosses = Boss::orderBy('boss_name', 'asc')->paginate($perPage);
+        }
+        return $bosses;
+    }
+}
