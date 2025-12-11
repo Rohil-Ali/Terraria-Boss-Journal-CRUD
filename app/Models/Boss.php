@@ -6,5 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Boss extends Model
 {
-    
+    public const BIOMES = ['forest', 'desert', 'snow', 'jungle', 'corruption', 'crimson',
+        'hallow', 'ocean', 'underground', 'cavern', 'mushroom',
+        'underground-desert', 'underworld', 'dungeon', 'temple',
+        'meteor', 'sky', 'event-bloodmoon', 'event-solar-eclipse',
+        'event-pumpkin-moon', 'event-frost-moon', 'event-martian-madness',];    
+
+    public function scopeSearch($query, $term)
+    {
+    if ($term) {
+        return $query->where('boss_name', 'like', "%$term%");
+    }
+    return $query;
+    }
+
 }

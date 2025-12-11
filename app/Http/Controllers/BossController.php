@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Boss;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class BossController extends Controller
 {
@@ -25,11 +26,6 @@ class BossController extends Controller
     {
         return view('bosses.create');
     }
- 
-    function about()
-    {
-        return view('bosses.about');
-    }
 
     function store(Request $request)
     {
@@ -42,20 +38,20 @@ class BossController extends Controller
 
     function show($id)
     {
-        $boss = Boss::find($id);
+        $boss = Boss::findOrFail($id);
         return view('bosses.show', ['boss' => $boss]);
     }
 
     function edit($id)
     {
-        $boss = Boss::find($id);
+        $boss = Boss::findOrFail($id);
         return view('bosses.edit', ['boss' => $boss]);
     }
 
     function update(Request $request, $id)
     {
         $validatedData = $this->validateBossData($request);
-        $boss = Boss::find($id);
+        $boss = Boss::findOrFail($id);
         $this->addDataToBoss($boss, $validatedData);
 
         return redirect('/bosses/' . $boss->id)->with('Success', 'Boss updated successfully!');
@@ -63,7 +59,7 @@ class BossController extends Controller
 
     function delete($id)
     {
-        $boss = Boss::destroy($id);
+        $boss = Boss::findOrFail($id)->delete();
         return redirect('/bosses')->with('Success', 'Boss deleted successfully!');
     }
 
@@ -78,7 +74,7 @@ class BossController extends Controller
             'biome' => [
                 'required',
                 'string',
-                'in:forest,desert,snow,jungle,corruption,crimson,hallow,ocean,underground,cavern,mushroom,underground-desert,underworld,dungeon,temple,meteor,sky,event-bloodmoon,event-solar-eclipse,event-pumpkin-moon,event-frost-moon,event-martian-madness'
+                Rule::in(Boss::BIOMES),
             ],
             'boss_health' => ['required', 'integer', 'min:1', 'max:1000000'],
             'notes' => ['nullable', 'string', 'max:1000', 'regex:/^[A-Za-z0-9\s\'\-,.]+$/'],
@@ -129,7 +125,7 @@ class BossController extends Controller
 
         if ($search)
         {
-            $bosses = Boss::where('boss_name', 'like', "%$search%")
+            $bosses = Boss::search($search)
             ->orderBy('boss_name', 'asc')
             ->paginate($perPage)
             ->appends(['search' => $search]); //note for self: ensures that the filter still applies when chaning pages

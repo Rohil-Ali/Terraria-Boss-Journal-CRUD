@@ -21,7 +21,7 @@
       <ul>
         <li><a href="/bosses">Home</a></li>
         <li><a href="/bosses/create">Add New Boss</a></li>
-        <li><a href="/bosses/about">About</a></li>
+        <li><a href="/about">About</a></li>
       </ul>
       <!-- search bar -->
       <form method="GET" action="/bosses">
