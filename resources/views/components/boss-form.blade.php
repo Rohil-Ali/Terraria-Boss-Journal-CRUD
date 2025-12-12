@@ -3,6 +3,7 @@
     'action',
     'method' => 'POST',
     'boss' => null,
+    'weaknesses' => collect(),
     'buttonText' => 'Add Boss To Journal',
     'cancelUrl' => '/bosses',
 ])
@@ -85,10 +86,26 @@
     @error('boss_health')
       <p class='error-messages'>{{ $message }}</p>
     @enderror
-  </div>
+  </div>  
 
-  <!-- Weapon -->
-  
+  <!-- Weakness -->
+  <div class="form-group">
+    <label for="weakness_id">Weakness:</label>
+    <select id="weakness_id" name="weakness_id">
+      <option value="">No specific weakness</option>
+
+      @foreach ($weaknesses as $weakness)
+        <option
+          value="{{ $weakness->id }}"
+          {{ old('weakness_id', $boss->weakness_id ?? '') == $weakness->id ? 'selected' : '' }}>{{ $weakness->name }}
+        </option>
+      @endforeach
+    </select>
+
+    @error('weakness_id')
+      <p class="error-messages">{{ $message }}</p>
+    @enderror
+  </div>
 
   <!-- Notes -->
   <div class="form-group">

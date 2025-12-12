@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Boss;
 use Illuminate\Http\Request;
+use App\Models\Weakness;
 use Illuminate\Validation\Rule;
 
 class BossController extends Controller
@@ -24,7 +25,7 @@ class BossController extends Controller
 
     function create()
     {
-        return view('bosses.create');
+        return view('bosses.create', ['weaknesses' => Weakness::all()]);
     }
 
     function store(Request $request)
@@ -45,7 +46,7 @@ class BossController extends Controller
     function edit($id)
     {
         $boss = auth()->user()->bosses()->findOrFail($id);
-        return view('bosses.edit', ['boss' => $boss]);
+        return view('bosses.edit', ['boss' => $boss, 'weaknesses' => Weakness::all()]);
     }
 
     function update(Request $request, $id)
@@ -60,6 +61,7 @@ class BossController extends Controller
     function delete($id)
     {
         $boss = auth()->user()->bosses()->findOrFail($id);
+        $boss->delete();
         return redirect('/bosses')->with('Success', 'Boss deleted successfully!');
     }
 
@@ -77,7 +79,7 @@ class BossController extends Controller
                 Rule::in(Boss::BIOMES),
             ],
             'boss_health' => ['required', 'integer', 'min:1', 'max:1000000'],
-            'weapon' => ['nullable', 'string', 'max:100'],
+            'weakness_id' => ['nullable', 'exists:weaknesses,id'],            
             'notes' => ['nullable', 'string', 'max:1000', 'regex:/^[A-Za-z0-9\s\'\-,.]+$/'],
             'difficulty_rating' => ['required', 'integer', 'min:1', 'max:10'],
             'defeated' => ['nullable', 'boolean'],
@@ -99,9 +101,8 @@ class BossController extends Controller
             'boss_health.min' => 'The boss health must be at least 1.',
             'boss_health.max' => 'The boss health cannot exceed 1,000,000.',
 
-            // Weapon
-            'weapon.string' => 'The weapon field must be text.',
-            'weapon.max' => 'The weapon name cannot exceed 100 characters.',
+            // Weakness
+            'weakness_id.exists' => 'The selected weakness is invalid.',
 
             // Notes
             'notes.regex' => 'Notes may only contain letters, numbers, spaces, apostrophes, commas, hyphens, and periods.',
@@ -127,6 +128,7 @@ class BossController extends Controller
         $boss->boss_name = $validatedData['boss_name'];
         $boss->biome = $validatedData['biome'];
         $boss->boss_health = $validatedData['boss_health'];
+        $boss->weakness_id = $validatedData['weakness_id'] ?? null;
         $boss->notes = $validatedData['notes'] ?? null;
         $boss->defeated = $validatedData['defeated'];
         if (!$boss->exists) {

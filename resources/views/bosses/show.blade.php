@@ -14,8 +14,11 @@
     <div class='boss-details'>
       <p><span>Biome:</span> {{ucfirst($boss->biome)}}</p>
       <p><span>Health:</span> {{number_format($boss->boss_health)}} HP</p>
+      <p><span>Weakness:</span> <a href="/weaknesses/{{ $boss->weakness->id }}">{{ $boss->weakness->name }}</a></p>
       <p><span>Notes:</span> {{$boss->notes ?? 'No notes recorded.'}}</p>
+      <p><span>Difficulty Rating:</span> {{ $boss->difficulty_rating }}/10</p>
       <p><span>Defeated:</span> {{ $boss->defeated ? 'Yes' : 'No' }}</p>
+      <p><span>Favorite:</span> {{ $boss->favorite ? 'Yes' : 'No' }}</p>
     </div>
 
     <!-- ACTION BUTTONS -->
