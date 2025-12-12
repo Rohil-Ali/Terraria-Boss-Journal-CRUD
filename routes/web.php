@@ -2,9 +2,12 @@
 
 use App\Http\Controllers\BossController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-
+// login
+Route::get('/login', [AuthController::class, 'index']);
+Route::post('/login', [AuthController::class, 'login']);
 // Homapage
 Route::get('/', [BossController::class, 'index']);
 // about page

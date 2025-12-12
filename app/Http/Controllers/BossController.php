@@ -38,20 +38,20 @@ class BossController extends Controller
 
     function show($id)
     {
-        $boss = Boss::findOrFail($id);
+        $boss = auth()->user()->bosses()->findOrFail($id);
         return view('bosses.show', ['boss' => $boss]);
     }
 
     function edit($id)
     {
-        $boss = Boss::findOrFail($id);
+        $boss = auth()->user()->bosses()->findOrFail($id);
         return view('bosses.edit', ['boss' => $boss]);
     }
 
     function update(Request $request, $id)
     {
         $validatedData = $this->validateBossData($request);
-        $boss = Boss::findOrFail($id);
+        $boss = auth()->user()->bosses()->findOrFail($id);
         $this->addDataToBoss($boss, $validatedData);
 
         return redirect('/bosses/' . $boss->id)->with('Success', 'Boss updated successfully!');
@@ -59,7 +59,7 @@ class BossController extends Controller
 
     function delete($id)
     {
-        $boss = Boss::findOrFail($id)->delete();
+        $boss = auth()->user()->bosses()->findOrFail($id);
         return redirect('/bosses')->with('Success', 'Boss deleted successfully!');
     }
 
@@ -77,8 +77,11 @@ class BossController extends Controller
                 Rule::in(Boss::BIOMES),
             ],
             'boss_health' => ['required', 'integer', 'min:1', 'max:1000000'],
+            'weapon' => ['nullable', 'string', 'max:100'],
             'notes' => ['nullable', 'string', 'max:1000', 'regex:/^[A-Za-z0-9\s\'\-,.]+$/'],
-            'defeated' => ['nullable', 'boolean']
+            'difficulty_rating' => ['required', 'integer', 'min:1', 'max:10'],
+            'defeated' => ['nullable', 'boolean'],
+            'favorite' => ['nullable', 'boolean']
         ], [
             // Validation messages
             // Boss Name
@@ -96,13 +99,24 @@ class BossController extends Controller
             'boss_health.min' => 'The boss health must be at least 1.',
             'boss_health.max' => 'The boss health cannot exceed 1,000,000.',
 
+            // Weapon
+            'weapon.string' => 'The weapon field must be text.',
+            'weapon.max' => 'The weapon name cannot exceed 100 characters.',
+
             // Notes
             'notes.regex' => 'Notes may only contain letters, numbers, spaces, apostrophes, commas, hyphens, and periods.',
             'notes.max' => 'Notes cannot exceed 1000 characters.',
+
+            // Difficulty Rating
+            'difficulty_rating.required' => 'Please provide a difficulty rating for this boss.',
+            'difficulty_rating.integer' => 'The difficulty rating must be a whole number.',
+            'difficulty_rating.min' => 'The difficulty rating must be at least 1.',
+            'difficulty_rating.max' => 'The difficulty rating cannot exceed 10.',
         ]);
 
         // handles unchecked checkboxes. if it doesnt exist in request, then it is created and set to false.
         $validatedData['defeated'] = $request->has('defeated');
+        $validatedData['favorite'] = $request->has('favorite');
 
         return $validatedData;
     }
@@ -115,6 +129,9 @@ class BossController extends Controller
         $boss->boss_health = $validatedData['boss_health'];
         $boss->notes = $validatedData['notes'] ?? null;
         $boss->defeated = $validatedData['defeated'];
+        if (!$boss->exists) {
+            $boss->user_id = auth()->id();
+        }
         $boss->save();
     }
  
@@ -125,14 +142,16 @@ class BossController extends Controller
 
         if ($search)
         {
-            $bosses = Boss::search($search)
+            $bosses = auth()->user()->bosses()
+            ->search($search)
             ->orderBy('boss_name', 'asc')
             ->paginate($perPage)
             ->appends(['search' => $search]); //note for self: ensures that the filter still applies when chaning pages
         }
         else
         {
-            $bosses = Boss::orderBy('boss_name', 'asc')->paginate($perPage);
+            $bosses = auth()->user()->bosses()
+            ->orderBy('boss_name', 'asc')->paginate($perPage);
         }
         return $bosses;
     }

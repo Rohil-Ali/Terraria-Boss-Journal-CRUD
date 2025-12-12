@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Boss extends Model
 {
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+
     public const BIOMES = ['forest', 'desert', 'snow', 'jungle', 'corruption', 'crimson',
         'hallow', 'ocean', 'underground', 'cavern', 'mushroom',
         'underground-desert', 'underworld', 'dungeon', 'temple',

@@ -87,6 +87,9 @@
     @enderror
   </div>
 
+  <!-- Weapon -->
+  
+
   <!-- Notes -->
   <div class="form-group">
     <label for="notes">Notes:</label>
@@ -97,9 +100,26 @@
     @enderror
   </div>
 
+  <!-- Difficulty Rating -->
+  <div class="form-group">
+    <label for="difficulty_rating">Difficulty Rating:</label>
+    <input
+      type="number"
+      id="difficulty_rating"
+      name="difficulty_rating"
+      placeholder="Enter the difficulty rating - Range: 1 - 10"
+      value="{{ old('difficulty_rating', $boss->difficulty_rating ?? '') }}"
+    />
+
+    @error('difficulty_rating')
+      <p class='error-messages'>{{ $message }}</p>
+    @enderror
+  </div>
+
   <!-- Defeated -->
   <div class="checkbox-group"> 
-    <label> <input type="checkbox" name="defeated" value="1" {{ $boss && $boss->defeated ? 'checked' : '' }} /> Defeated </label> 
+    <label> <input type="checkbox" name="defeated" value="1" {{ old('defeated', $boss->defeated ?? false) ? 'checked' : '' }} /> Defeated </label> 
+    <label> <input type="checkbox" name="favorite" value="1" {{ old('favorite', $boss->favorite ?? false) ? 'checked' : '' }} /> Favorite </label> 
   </div>
 
   <!-- Buttons -->
