@@ -16,13 +16,26 @@
     @endif
   </head>
   <body>
+    @auth
+    <div>
+        Logged in as {{Auth::user()->name}}
+        <form method='POST' action='/logout'>
+            @csrf
+            <button type='submit'>Logout</button>
+        </form>
+    </div>
+    @endauth
     <nav id='main-nav'>
       <!-- navigation links -->
       <ul>
+        @guest
+          <li><a href="/login">Sign in</a></li>
+        @endguest
         <li><a href="/bosses">Home</a></li>
         <li><a href="/bosses/create">Add New Boss</a></li>
         <li><a href="/about">About</a></li>
       </ul>
+      @auth
       <!-- search bar -->
       <form method="GET" action="/bosses">
         <input type="text" name="search" id="search" placeholder="Search bosses">
@@ -31,6 +44,7 @@
       @error('search')
         <p class='search-error-messages'>{{ $message }}</p>
       @enderror
+      @endauth
     </nav>
     {{$slot}}
   </body>

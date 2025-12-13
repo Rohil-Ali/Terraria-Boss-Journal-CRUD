@@ -8,7 +8,7 @@
     'cancelUrl' => '/bosses',
 ])
 
-
+@auth
 <h2>General Info</h2>
 
 <form method="POST" action="{{ $action }}" class="boss-form">
@@ -147,5 +147,8 @@
     </a>
   </div>
 </form>
-
+@endauth
+@guest
+<p>Please <a href="/login">log in</a> to manage your boss journal.</p>
+@endguest
 <div id='footer-style'></div>

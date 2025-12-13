@@ -14,4 +14,8 @@
       <button type="submit">Sign in</button>
     </div>
   </form>
+  <form method="GET" action="/register">
+    <div>
+      <button type="submit">Register</button>
+    </div>
 </x-layout>
