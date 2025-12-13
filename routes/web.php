@@ -27,7 +27,7 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::get('/about', [PageController::class, 'about']);
 
 // Bosses
-Route::middleware('auth')->group(function () {
+Route::middleware('auth.message')->group(function () {
     Route::get('/bosses', [BossController::class, 'index']);
     Route::get('/bosses/create', [BossController::class, 'create']);
     Route::post('/bosses', [BossController::class, 'store']);

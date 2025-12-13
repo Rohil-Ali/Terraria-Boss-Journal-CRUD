@@ -41,11 +41,30 @@
         <input type="text" name="search" id="search" placeholder="Search bosses">
         <button id="search-button" type="submit">Search</button>
       </form>
-      @error('search')
-        <p class='search-error-messages'>{{ $message }}</p>
-      @enderror
-      @endauth
+    @endauth
     </nav>
+
+    <!-- display search error messages -->
+    @auth
+    @error('search')
+      <p class='search-error-messages'>{{ $message }}</p>
+    @enderror
+    @endauth
+
+
+    @if (session('error'))
+      <div class="error-messages">
+          {{ session('error') }}
+      </div>
+    @endif
+
+
+    @if (session('Success'))
+        <div class="success-alert">
+            {{ session('Success') }}
+        </div>
+    @endif
+    
     {{$slot}}
   </body>
 </html>

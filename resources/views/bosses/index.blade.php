@@ -6,9 +6,9 @@
     @endif
 
     <!-- alert letting user know if creating entry is successful -->
-    @if (session('Success'))
+    <!-- @if (session('Success'))
         <p class="success-alert">{{ session('Success') }}</p>
-    @endif
+    @endif -->
      
     <!-- Shows all boss entries -->
     <div class = 'boss-list'>

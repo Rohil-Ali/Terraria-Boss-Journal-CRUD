@@ -79,7 +79,7 @@ h2 {
   color: white;
   padding: 8px 15px;
   border-radius: 4px;
-  margin: 5px auto;
+  margin: 15px auto;
   width: fit-content;
 }
 
@@ -90,6 +90,15 @@ h2 {
   padding: 8px 15px;
   border-radius: 4px;
   margin: 15px auto;
+  width: fit-content;
+}
+
+.error-messages {
+  background-color: #ef4444;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 4px;
+  margin: 5px 0px 0px 0px;
   width: fit-content;
 }
 

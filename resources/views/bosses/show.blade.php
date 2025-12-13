@@ -5,11 +5,11 @@
     <h2>General Info</h2>
 
     <!-- alert letting user know if creating entry is successful -->
-    @if (session('Success'))
+    <!-- @if (session('Success'))
         <div class="success-alert">
             {{ session('Success') }}
         </div>
-    @endif
+    @endif -->
     
     <div class='boss-details'>
       <p><span>Biome:</span> {{ucfirst($boss->biome)}}</p>
