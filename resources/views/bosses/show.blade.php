@@ -11,7 +11,7 @@
         </div>
     @endif -->
     
-    <div class='boss-details'>
+    <div class='details'>
       <p><span>Biome:</span> {{ucfirst($boss->biome)}}</p>
       <p><span>Health:</span> {{number_format($boss->boss_health)}} HP</p>
       <p><span>Weakness:</span> <a href="/weaknesses/{{ $boss->weakness->id }}">{{ $boss->weakness->name }}</a></p>
@@ -22,7 +22,7 @@
     </div>
 
     <!-- ACTION BUTTONS -->
-      <div class="form-actions">
+      <div class="actions">
         <a href="/bosses/{{ $boss->id }}/edit">
           <button class="button" type="button">Edit</button>
         </a>

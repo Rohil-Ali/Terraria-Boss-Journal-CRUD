@@ -3,6 +3,7 @@
 use App\Http\Controllers\BossController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\WeaknessController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -19,9 +20,14 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout']);
+
 // register
 Route::get('/register', [AuthController::class, 'registerIndex']);
 Route::post('/register', [AuthController::class, 'register']);
+
+// weaknesses
+Route::get('/weaknesses', [WeaknessController::class, 'weaknessesIndex']);
+Route::get('/weaknesses/{id}', [WeaknessController::class, 'weaknessesShow']);
 
 // about page
 Route::get('/about', [PageController::class, 'about']);

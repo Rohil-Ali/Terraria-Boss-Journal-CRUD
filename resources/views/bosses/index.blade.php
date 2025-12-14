@@ -11,9 +11,9 @@
     @endif -->
      
     <!-- Shows all boss entries -->
-    <div class = 'boss-list'>
+    <div class = 'list'>
         @foreach ($bosses as $boss)
-            <p class='boss-entry'><a href="/bosses/{{ $boss->id }}">{{$boss->boss_name}}</a></p>
+            <p class='entry'><a href="/bosses/{{ $boss->id }}">{{$boss->boss_name}}</a></p>
         @endforeach
         <div class="pagination">
             {{ $bosses->links('pagination::default') }}

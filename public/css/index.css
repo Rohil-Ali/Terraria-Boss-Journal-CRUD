@@ -1,5 +1,5 @@
 /* Boss list container */
-.boss-list {
+.list {
   /* margin: 20px 30px 80px 30px;  */
   text-align: center;
   display: flex;
@@ -8,7 +8,7 @@
 }
 
 /* Each boss entry */
-.boss-entry {
+.entry {
   margin-bottom: 8px;
   background-color: #f6f6f6;
   border: 1px solid #ccc;
@@ -17,13 +17,13 @@
   padding: 8px 12px;
 }
 
-.boss-entry a {
+.entry a {
   color: #2c3e50;
   text-decoration: none;
   font-weight: 600;
 }
 
-.boss-entry:hover {
+.entry:hover {
   background-color: lightgrey;
 }
 

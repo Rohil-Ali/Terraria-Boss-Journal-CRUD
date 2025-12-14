@@ -2,15 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Weakness;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
 
-    function home()
+
+    function Dashboard()
     {
 
     }
+
+   
 
     function about()
     {

@@ -1,5 +1,5 @@
 /* Boss details */
-.boss-details {
+.details {
     margin: 0 auto;
     padding: 20px;
     background-color: white;
@@ -16,20 +16,20 @@ span {
     font-size: 1.1rem;
 }
 
-.boss-details p {
+.details p {
     margin-bottom: 12px;
     font-size: 0.90rem;
     color: #333;
 }
 
 /* form actions */
-.form-actions {
+.actions {
     display: flex;
     justify-content: center;
     margin-top: 20px;
 }
 
-.form-actions a, .form-actions form {
+.actions a, .actions form {
     display: inline-block;
     margin-right: 10px;
 }
