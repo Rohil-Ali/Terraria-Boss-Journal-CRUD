@@ -17,12 +17,6 @@ class Boss extends Model
         return $this->belongsTo(Weakness::class);
     }
 
-    public const BIOMES = ['forest', 'desert', 'snow', 'jungle', 'corruption', 'crimson',
-        'hallow', 'ocean', 'underground', 'cavern', 'mushroom',
-        'underground-desert', 'underworld', 'dungeon', 'temple',
-        'meteor', 'sky', 'event-bloodmoon', 'event-solar-eclipse',
-        'event-pumpkin-moon', 'event-frost-moon', 'event-martian-madness',];    
-
     public function scopeSearch($query, $term)
     {
     if ($term) {
@@ -30,5 +24,13 @@ class Boss extends Model
     }
     return $query;
     }
+
+    public const BIOMES = ['forest', 'desert', 'snow', 'jungle', 'corruption', 'crimson',
+        'hallow', 'ocean', 'underground', 'cavern', 'mushroom',
+        'underground-desert', 'underworld', 'dungeon', 'temple',
+        'meteor', 'sky', 'event-bloodmoon', 'event-solar-eclipse',
+        'event-pumpkin-moon', 'event-frost-moon', 'event-martian-madness',];    
+
+    public const DIFFICULTY_RATINGS = ['easy', 'medium', 'hard'];
 
 }

@@ -81,7 +81,11 @@ class BossController extends Controller
             'boss_health' => ['required', 'integer', 'min:1', 'max:1000000'],
             'weakness_id' => ['nullable', 'exists:weaknesses,id'],            
             'notes' => ['nullable', 'string', 'max:1000', 'regex:/^[A-Za-z0-9\s\'\-,.]+$/'],
-            'difficulty_rating' => ['required', 'integer', 'min:1', 'max:10'],
+            'difficulty_rating' => [
+                'required',
+                'string',
+                Rule::in(Boss::DIFFICULTY_RATINGS),
+            ],
             'defeated' => ['nullable', 'boolean'],
             'favorite' => ['nullable', 'boolean']
         ], [
@@ -109,10 +113,8 @@ class BossController extends Controller
             'notes.max' => 'Notes cannot exceed 1000 characters.',
 
             // Difficulty Rating
-            'difficulty_rating.required' => 'Please provide a difficulty rating for this boss.',
-            'difficulty_rating.integer' => 'The difficulty rating must be a whole number.',
-            'difficulty_rating.min' => 'The difficulty rating must be at least 1.',
-            'difficulty_rating.max' => 'The difficulty rating cannot exceed 10.',
+            'difficulty_rating.required' => 'Please select a difficulty rating.',
+            'difficulty_rating.in' => 'The selected difficulty rating is invalid.',
         ]);
 
         // handles unchecked checkboxes. if it doesnt exist in request, then it is created and set to false.
@@ -130,6 +132,7 @@ class BossController extends Controller
         $boss->boss_health = $validatedData['boss_health'];
         $boss->weakness_id = $validatedData['weakness_id'] ?? null;
         $boss->notes = $validatedData['notes'] ?? null;
+        $boss->difficulty_rating = $validatedData['difficulty_rating'];
         $boss->defeated = $validatedData['defeated'];
         if (!$boss->exists) {
             $boss->user_id = auth()->id();

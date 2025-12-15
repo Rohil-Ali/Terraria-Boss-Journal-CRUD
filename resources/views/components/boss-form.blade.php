@@ -118,20 +118,33 @@
   </div>
 
   <!-- Difficulty Rating -->
-  <div class="form-group">
-    <label for="difficulty_rating">Difficulty Rating:</label>
-    <input
-      type="number"
-      id="difficulty_rating"
-      name="difficulty_rating"
-      placeholder="Enter the difficulty rating - Range: 1 - 10"
-      value="{{ old('difficulty_rating', $boss->difficulty_rating ?? '') }}"
-    />
+<div class="form-group">
+    <label for="difficulty_rating">Difficulty:</label>
+
+    <select id="difficulty_rating" name="difficulty_rating">
+        <option value="">-- Select difficulty --</option>
+
+        <option value="easy"
+            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'easy' ? 'selected' : '' }}>
+            Easy
+        </option>
+
+        <option value="medium"
+            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'medium' ? 'selected' : '' }}>
+            Medium
+        </option>
+
+        <option value="hard"
+            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'hard' ? 'selected' : '' }}>
+            Hard
+        </option>
+    </select>
 
     @error('difficulty_rating')
-      <p class='error-messages'>{{ $message }}</p>
+        <p class="error-messages">{{ $message }}</p>
     @enderror
-  </div>
+</div>
+
 
   <!-- Defeated -->
   <div class="checkbox-group"> 

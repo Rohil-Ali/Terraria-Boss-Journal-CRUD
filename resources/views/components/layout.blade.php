@@ -33,8 +33,8 @@
         @endguest
 
         <li><a href="/dashboard">Home</a></li>
-        <li><a href="/bosses">Bosses</a></li>
         @auth
+        <li><a href="/bosses">Bosses</a></li>
         <li><a href="/bosses/create">Add New Boss</a></li>
         @endauth
         <li><a href="/weaknesses">Weaknesses</a></li>

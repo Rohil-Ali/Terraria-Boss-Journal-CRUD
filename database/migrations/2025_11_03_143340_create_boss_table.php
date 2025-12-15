@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('biome');
             $table->unsignedInteger('boss_health');
             $table->text('notes')->nullable();
+            $table->string('difficulty_rating'); 
             $table->boolean('defeated')->default(false);
             $table->timestamps();
         });

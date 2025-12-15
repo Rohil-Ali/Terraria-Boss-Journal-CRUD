@@ -35,6 +35,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user1->id,
                 'weakness_id' => $mobility->id,
+                'difficulty_rating' => 'easy',
             ],
             [
                 'boss_name' => 'Eater of Worlds',
@@ -44,6 +45,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user1->id,
                 'weakness_id' => $piercing->id,
+                'difficulty_rating' => 'easy',
             ],
             [
                 'boss_name' => 'Brain of Cthulhu',
@@ -53,6 +55,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user1->id,
                 'weakness_id' => $crowd->id,
+                'difficulty_rating' => 'easy',
             ],
             [
                 'boss_name' => 'Queen Bee',
@@ -62,6 +65,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user1->id,
                 'weakness_id' => $crowd->id,
+                'difficulty_rating' => 'medium',
             ],
             [
                 'boss_name' => 'King Slime',
@@ -71,6 +75,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user1->id,
                 'weakness_id' => $fire->id,
+                'difficulty_rating' => 'easy',
             ],
             [
                 'boss_name' => 'Skeletron',
@@ -80,6 +85,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user1->id,
                 'weakness_id' => $mobility->id,
+                'difficulty_rating' => 'medium',
             ],
             [
                 'boss_name' => 'Wall of Flesh',
@@ -89,6 +95,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user1->id,
                 'weakness_id' => $sustained->id,
+                'difficulty_rating' => 'medium',
             ],
             [
                 'boss_name' => 'Queen Slime',
@@ -98,6 +105,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user2->id,
                 'weakness_id' => $mobility->id,
+                'difficulty_rating' => 'medium',
             ],
             [
                 'boss_name' => 'The Destroyer',
@@ -107,6 +115,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user2->id,
                 'weakness_id' => $piercing->id,
+                'difficulty_rating' => 'hard',
             ],
             [
                 'boss_name' => 'The Twins',
@@ -116,6 +125,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user2->id,
                 'weakness_id' => $mobility->id,
+                'difficulty_rating' => 'hard',
             ],
             [
                 'boss_name' => 'Skeletron Prime',
@@ -125,6 +135,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user2->id,
                 'weakness_id' => $defence->id,
+                'difficulty_rating' => 'hard',
             ],
             [
                 'boss_name' => 'Plantera',
@@ -134,6 +145,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user2->id,
                 'weakness_id' => $arena->id,
+                'difficulty_rating' => 'hard',
             ],
             [
                 'boss_name' => 'Golem',
@@ -143,6 +155,7 @@ class BossSeeder extends Seeder
                 'defeated' => true,
                 'user_id' => $user2->id,
                 'weakness_id' => $defence->id,
+                'difficulty_rating' => 'medium',
             ],
             [
                 'boss_name' => 'Duke Fishron',
@@ -152,6 +165,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user2->id,
                 'weakness_id' => $mobility->id,
+                'difficulty_rating' => 'hard',
             ],
             [
                 'boss_name' => 'Lunatic Cultist',
@@ -161,6 +175,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user2->id,
                 'weakness_id' => $sustained->id,
+                'difficulty_rating' => 'medium',
             ],
             [
                 'boss_name' => 'Moon Lord',
@@ -170,6 +185,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user2->id,
                 'weakness_id' => $arena->id,
+                'difficulty_rating' => 'hard',
             ],
             [
                 'boss_name' => 'Empress of Light',
@@ -179,6 +195,7 @@ class BossSeeder extends Seeder
                 'defeated' => false,
                 'user_id' => $user2->id,
                 'weakness_id' => $mobility->id,
+                'difficulty_rating' => 'hard',
             ],
         ]);
     }
