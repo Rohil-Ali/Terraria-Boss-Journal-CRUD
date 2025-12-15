@@ -83,6 +83,24 @@ h2 {
   width: fit-content;
 }
 
+.error-messages {
+  background-color: #ef4444;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 4px;
+  margin: 5px 0px 0px 0px;
+  width: fit-content;
+}
+
+.login-error-messages {
+  background-color: #ef4444;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 4px;
+  margin: 15px auto;
+  width: fit-content;
+}
+
 /* Success message styling */
 .success-alert {
   background-color: #16a34a;
@@ -93,14 +111,44 @@ h2 {
   width: fit-content;
 }
 
-.error-messages {
-  background-color: #ef4444;
-  color: white;
-  padding: 8px 15px;
-  border-radius: 4px;
-  margin: 5px 0px 0px 0px;
-  width: fit-content;
+/* user info */
+/* ============================= */
+/* User info (top-left nav) */
+/* ============================= */
+
+.user-info {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 1rem;
 }
+
+/* Username text */
+/* .user-name {
+  font-weight: 600;
+} */
+
+/* Logout button */
+.logout-btn {
+  background-color: transparent;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  color: #0f172a;
+}
+
 
 #footer-style {
   position: fixed;

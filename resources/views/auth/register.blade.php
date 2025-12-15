@@ -1,49 +1,51 @@
-<x-layout title="Register">
+<x-layout title="Register" css="auth.css">
     <h1>Register</h1>
 
-    <form method="POST" action="/register">
+    <!-- register form -->
+    <form method="POST" action="/register" class="register-form">
         @csrf
 
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}">
+        <div class="form-group">
+            <label for="name" class="form-label">Name:</label>
+            <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-input">
         @error('name')
         <p class='error-messages'>{{ $message }}</p>
         @enderror
         </div>
 
-        <div>
-            <label for="email">Email:</label>
-            <input type="text" id="email" name="email" value="{{ old('email') }}">
+        <div class="form-group">
+            <label for="email" class="form-label">Email:</label>
+            <input type="text" id="email" name="email" value="{{ old('email') }}" class="form-input">
         @error('email')
         <p class='error-messages'>{{ $message }}</p>
         @enderror
         </div>
 
-        <div>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password">
+        <div class="form-group">
+            <label for="password" class="form-label">Password:</label>
+            <input type="password" id="password" name="password" class="form-input">
         @error('password')
         <p class='error-messages'>{{ $message }}</p>
         @enderror
         </div>
 
-        <div>
-            <label for="password_confirmation">Confirm Password:</label>
-            <input type="password" id="password_confirmation" name="password_confirmation">
+        <div class="form-group">
+            <label for="password_confirmation" class="form-label">Confirm Password:</label>
+            <input type="password" id="password_confirmation" name="password_confirmation" class="form-input">
         @error('password_confirmation')
         <p class='error-messages'>{{ $message }}</p>
         @enderror
         </div>
 
-        <div>
-            <button type="submit">Create Account</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create Account</button>
         </div>
     </form>
 
-    <form method="GET" action="/login">
-        <div>
-            <button type="submit">Already have an account? Sign in</button>
+    <!-- login form -->
+    <form method="GET" action="/login" class="login-redirect-form">
+        <div class="form-actions">
+            <button type="submit" class="btn btn-secondary">Already have an account? Sign in</button>
         </div>
     </form>
 </x-layout>

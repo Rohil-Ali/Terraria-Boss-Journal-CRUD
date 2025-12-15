@@ -1,37 +1,39 @@
-<x-layout title="Sign In">
+<x-layout title="Sign In" css="auth.css">
   <h1>Sign In</h1>
   @error('login')
-    <p class="error-messages">{{ $message }}</p>
+    <p class="login-error-messages">{{ $message }}</p>
   @enderror
-  <form method="POST" action="/login">
+  <!-- login form -->
+  <form method="POST" action="/login" class="login-form">
     @csrf
 
-    <div>
-      <label for="email">Email:</label>
-      <input type="text" id="email" name="email" value="{{ old('email') }}">
-
+    <div class="form-group">
+      <label for="email" class="form-label">Email:</label>
+      <input type="text" id="email" name="email" value="{{ old('email') }}" class="form-input">
       @error('email')
         <p class='error-messages'>{{ $message }}</p>
       @enderror
     </div>
 
-    <div>
-      <label for="password">Password:</label>
-      <input type="password" id="password" name="password" />
+    <div class="form-group">
+      <label for="password" class="form-label">Password:</label>
+      <input type="password" id="password" name="password" class="form-input" />
       @error('password')
         <p class='error-messages'>{{ $message }}</p>
       @enderror
     </div>
 
-    <div>
-      <button type="submit">Sign in</button>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Sign in</button>
     </div>
 
   </form>
 
-  <form method="GET" action="/register">
-    <div>
-      <button type="submit">Register</button>
+  <!-- register form-->
+  <form method="GET" action="/register" class="register-form">
+    <div class="form-actions">
+      <button type="submit" class="btn btn-secondary">Register</button>
     </div>
+  </form>
 
 </x-layout>

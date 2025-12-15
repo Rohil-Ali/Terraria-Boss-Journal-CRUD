@@ -16,17 +16,23 @@
     @endif
   </head>
   <body>
-    @auth
-    <div>
-        Logged in as {{Auth::user()->name}}
-        <form method='POST' action='/logout'>
-            @csrf
-            <button type='submit'>Logout</button>
-        </form>
-    </div>
-    @endauth
+    
     <nav id='main-nav'>
       <!-- navigation links -->
+
+      @auth
+      <div class="user-info">
+          <span class="user-name">
+              Logged in as {{ Auth::user()->name }}
+          </span>
+
+          <form method="POST" action="/logout">
+              @csrf
+              <button type="submit" class="logout-btn">Logout</button>
+          </form>
+      </div>
+      @endauth
+
       <ul>
         @guest
           <li><a href="/login">Sign in</a></li>
