@@ -13,14 +13,17 @@ class BossController extends Controller
     {
         // validation for search input
         $validated = $request->validate([
-            'search' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z\s]+$/']
+            'search' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z\s]+$/'],
+            'status' => ['nullable', 'in:all,defeated,undefeated'],
+            'favourite' => ['nullable', 'boolean'],
+            'difficulty' => ['nullable', 'in:easy,medium,hard'],
         ], [
             'search.regex' => 'The search term must contain only letters and spaces.',
             'search.max' => 'The search term cannot exceed 100 characters.'
         ]);
 
-        $search = $validated['search'] ?? null;
-        return view('bosses.index', ['bosses' => $this->getBosses($search), 'search' => $search]);
+        // $search = $validated['search'] ?? null;
+        return view('bosses.index', ['bosses' => $this->getBosses($validated), 'filters' => $validated]);
     }
 
     function create()
@@ -87,7 +90,7 @@ class BossController extends Controller
                 Rule::in(Boss::DIFFICULTY_RATINGS),
             ],
             'defeated' => ['nullable', 'boolean'],
-            'favorite' => ['nullable', 'boolean']
+            'favourite' => ['nullable', 'boolean']
         ], [
             // Validation messages
             // Boss Name
@@ -119,7 +122,7 @@ class BossController extends Controller
 
         // handles unchecked checkboxes. if it doesnt exist in request, then it is created and set to false.
         $validatedData['defeated'] = $request->has('defeated');
-        $validatedData['favorite'] = $request->has('favorite');
+        $validatedData['favourite'] = $request->has('favourite');
 
         return $validatedData;
     }
@@ -134,6 +137,7 @@ class BossController extends Controller
         $boss->notes = $validatedData['notes'] ?? null;
         $boss->difficulty_rating = $validatedData['difficulty_rating'];
         $boss->defeated = $validatedData['defeated'];
+        $boss->favourite = $validatedData['favourite'];
         if (!$boss->exists) {
             $boss->user_id = auth()->id();
         }
@@ -141,23 +145,37 @@ class BossController extends Controller
     }
  
     // gets the bosses and paginates them. 
-    private function getBosses($search)
+    private function getBosses(array $filters)
     {
+        // pagination settings
         $perPage = 7;
 
-        if ($search)
-        {
-            $bosses = auth()->user()->bosses()
-            ->search($search)
-            ->orderBy('boss_name', 'asc')
+        $query = auth()->user()
+        ->bosses()
+        ->orderBy('boss_name', 'asc');
+
+        // Search filter
+        if (!empty($filters['search'])) {
+            $query->search($filters['search']);
+        }
+
+        // Defeated filter
+        if (!empty($filters['status']) && $filters['status'] !== 'all') {
+            $query->where('defeated', $filters['status'] === 'defeated');
+        }
+
+        // Favourite filter
+        if (isset($filters['favourite'])) {
+            $query->where('favourite', true);
+        }
+
+        // Difficulty filter
+        if (!empty($filters['difficulty'])) {
+            $query->where('difficulty_rating', $filters['difficulty']);
+        }
+
+        return $query
             ->paginate($perPage)
-            ->appends(['search' => $search]); //note for self: ensures that the filter still applies when chaning pages
-        }
-        else
-        {
-            $bosses = auth()->user()->bosses()
-            ->orderBy('boss_name', 'asc')->paginate($perPage);
-        }
-        return $bosses;
+            ->appends($filters);
     }
 }

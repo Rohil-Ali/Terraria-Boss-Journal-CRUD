@@ -122,20 +122,20 @@
     <label for="difficulty_rating">Difficulty:</label>
 
     <select id="difficulty_rating" name="difficulty_rating">
-        <option value="">-- Select difficulty --</option>
+        <option value="">Select difficulty</option>
 
-        <option value="easy"
-            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'easy' ? 'selected' : '' }}>
+        <option value="Easy"
+            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'Easy' ? 'selected' : '' }}>
             Easy
         </option>
 
-        <option value="medium"
-            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'medium' ? 'selected' : '' }}>
+        <option value="Medium"
+            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'Medium' ? 'selected' : '' }}>
             Medium
         </option>
 
         <option value="hard"
-            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'hard' ? 'selected' : '' }}>
+            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'Hard' ? 'selected' : '' }}>
             Hard
         </option>
     </select>
@@ -149,7 +149,7 @@
   <!-- Defeated -->
   <div class="checkbox-group"> 
     <label> <input type="checkbox" name="defeated" value="1" {{ old('defeated', $boss->defeated ?? false) ? 'checked' : '' }} /> Defeated </label> 
-    <label> <input type="checkbox" name="favorite" value="1" {{ old('favorite', $boss->favorite ?? false) ? 'checked' : '' }} /> Favorite </label> 
+    <label> <input type="checkbox" name="favourite" value="1" {{ old('favourite', $boss->favourite ?? false) ? 'checked' : '' }} /> Favourite </label> 
   </div>
 
   <!-- Buttons -->

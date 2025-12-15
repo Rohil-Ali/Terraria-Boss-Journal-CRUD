@@ -18,7 +18,7 @@
       <p><span>Notes:</span> {{$boss->notes ?? 'No notes recorded.'}}</p>
       <p><span>Difficulty Rating:</span> {{ $boss->difficulty_rating }}</p>
       <p><span>Defeated:</span> {{ $boss->defeated ? 'Yes' : 'No' }}</p>
-      <p><span>Favorite:</span> {{ $boss->favorite ? 'Yes' : 'No' }}</p>
+      <p><span>Favourite:</span> {{ $boss->favourite ? 'Yes' : 'No' }}</p>
     </div>
 
     <!-- ACTION BUTTONS -->
@@ -33,7 +33,7 @@
           <button class="button delete-button" type="submit">Delete</button>
         </form>
 
-        <a href="/bosses">
+        <a href="{{ url('/bosses') . '?' . http_build_query(request()->query()) }}">
           <button class="button" type="button">Back to Journal</button>
         </a>
       </div>

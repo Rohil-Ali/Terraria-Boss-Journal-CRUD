@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('notes')->nullable();
             $table->string('difficulty_rating'); 
             $table->boolean('defeated')->default(false);
+            $table->boolean('favourite')->default(false);
             $table->timestamps();
         });
     }

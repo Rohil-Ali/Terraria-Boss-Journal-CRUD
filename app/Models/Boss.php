@@ -31,6 +31,6 @@ class Boss extends Model
         'meteor', 'sky', 'event-bloodmoon', 'event-solar-eclipse',
         'event-pumpkin-moon', 'event-frost-moon', 'event-martian-madness',];    
 
-    public const DIFFICULTY_RATINGS = ['easy', 'medium', 'hard'];
+    public const DIFFICULTY_RATINGS = ['Easy', 'Medium', 'Hard'];
 
 }
