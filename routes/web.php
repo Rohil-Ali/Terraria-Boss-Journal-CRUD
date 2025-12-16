@@ -25,6 +25,10 @@ Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/register', [AuthController::class, 'registerIndex']);
 Route::post('/register', [AuthController::class, 'register']);
 
+// home
+
+
+
 // weaknesses
 Route::get('/weaknesses', [WeaknessController::class, 'weaknessesIndex']);
 Route::get('/weaknesses/{id}', [WeaknessController::class, 'weaknessesShow']);
