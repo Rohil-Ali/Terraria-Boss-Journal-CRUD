@@ -17,7 +17,7 @@
     @method($method)
   @endif
 
-  <!-- for edit page, check if there is a boss providedd -->
+  <!-- for edit page, check if there is a boss provided -->
   @if ($boss)
     <input type="hidden" name="id" value="{{ $boss->id }}">
   @endif
@@ -107,49 +107,14 @@
     @enderror
   </div>
 
-  <!-- Notes -->
+  <!-- Description -->
   <div class="form-group">
-    <label for="notes">Notes:</label>
-    <textarea id="notes" name="notes" rows="4" placeholder="Write any notes. (Optional)">{{ old('notes', $boss->notes ?? '') }}</textarea>
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" rows="4" placeholder="Write any notes. (Optional)">{{ old('description', $boss->description ?? '') }}</textarea>
   
-    @error('notes')
+    @error('description')
       <p class='error-messages'>{{ $message }}</p>
     @enderror
-  </div>
-
-  <!-- Difficulty Rating -->
-<div class="form-group">
-    <label for="difficulty_rating">Difficulty:</label>
-
-    <select id="difficulty_rating" name="difficulty_rating">
-        <option value="">Select difficulty</option>
-
-        <option value="Easy"
-            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'Easy' ? 'selected' : '' }}>
-            Easy
-        </option>
-
-        <option value="Medium"
-            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'Medium' ? 'selected' : '' }}>
-            Medium
-        </option>
-
-        <option value="hard"
-            {{ old('difficulty_rating', $boss->difficulty_rating ?? '') === 'Hard' ? 'selected' : '' }}>
-            Hard
-        </option>
-    </select>
-
-    @error('difficulty_rating')
-        <p class="error-messages">{{ $message }}</p>
-    @enderror
-</div>
-
-
-  <!-- Defeated -->
-  <div class="checkbox-group"> 
-    <label> <input type="checkbox" name="defeated" value="1" {{ old('defeated', $boss->defeated ?? false) ? 'checked' : '' }} /> Defeated </label> 
-    <label> <input type="checkbox" name="favourite" value="1" {{ old('favourite', $boss->favourite ?? false) ? 'checked' : '' }} /> Favourite </label> 
   </div>
 
   <!-- Buttons -->
@@ -162,6 +127,6 @@
 </form>
 @endauth
 @guest
-<p>Please <a href="/login">log in</a> to manage your boss journal.</p>
+<p>Please <a href="/login">log in</a> as admin to see manage bosses.</p>
 @endguest
 <div id='footer-style'></div>

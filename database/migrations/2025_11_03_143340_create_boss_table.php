@@ -11,15 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('bosses', function (Blueprint $table) {
+        Schema::create('bosses', function (Blueprint $table) { 
             $table->id();
             $table->string('boss_name', 100);
             $table->string('biome');
             $table->unsignedInteger('boss_health');
-            $table->text('notes')->nullable();
-            $table->string('difficulty_rating'); 
-            $table->boolean('defeated')->default(false);
-            $table->boolean('favourite')->default(false);
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

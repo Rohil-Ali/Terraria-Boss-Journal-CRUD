@@ -1,4 +1,4 @@
-<x-layout title="Terraria Bosses" css="index.css">
+<x-layout title="Terraria Bosses" css="bossIndex.css">
     
     <h1>The Terrarian's Beastiary</h1>
 
@@ -6,7 +6,7 @@
         <h2>Search for "{{ $filters['search'] }}"</h2>
     @endif
 
-    <!-- filters -->
+    <!-- filters form -->
     <form method="GET" action="/bosses" class="filters">
 
     <!-- Status -->
@@ -37,12 +37,40 @@
     @endif -->
      
     <!-- Shows all boss entries -->
-    <div class = 'list'>
-        @foreach ($bosses as $boss)
-            <p class='entry'><a href="{{ url('/bosses/' . $boss->id) . '?' . http_build_query(request()->query()) }}">{{ $boss->boss_name }}</a></p>
-        @endforeach
-        <div class="pagination">
-            {{ $bosses->links('pagination::default') }}
-        </div>
+    <div class="boss-grid">
+    @foreach ($bosses as $boss)
+        @php
+            $journal = $boss->users->first()?->pivot;
+        @endphp
+
+        <a href="{{ url('/bosses/' . $boss->id) . '?' . http_build_query(request()->query()) }}" class="boss-card">
+            <div class="boss-card-header">
+                <h3>{{ $boss->boss_name }}</h3>
+
+                @if ($journal?->favourite)
+                    <span class="star">⭐</span>
+                @endif
+            </div>
+
+            <div class="boss-tags">
+                <span class="tag {{ strtolower($journal?->difficulty_rating ?? '') }}">
+                    {{ $journal?->difficulty_rating ?? '—' }}
+                </span>
+            </div>
+
+            <div class="boss-status">
+                @if ($journal?->defeated)
+                    <span class="status defeated">Defeated</span>
+                @else
+                    <span class="status not-defeated">Not Defeated</span>
+                @endif
+            </div>
+        </a>
+    @endforeach
     </div>
+
+    <div class="pagination">
+        {{ $bosses->links('pagination::default') }}
+    </div>
+
 </x-layout>

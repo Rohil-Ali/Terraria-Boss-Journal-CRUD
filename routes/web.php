@@ -4,6 +4,7 @@ use App\Http\Controllers\BossController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\WeaknessController;
+use App\Http\Controllers\BossJournalController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -25,9 +26,9 @@ Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/register', [AuthController::class, 'registerIndex']);
 Route::post('/register', [AuthController::class, 'register']);
 
-// home
-
-
+// --------------------------------------------------
+// Public pages
+// --------------------------------------------------
 
 // weaknesses
 Route::get('/weaknesses', [WeaknessController::class, 'weaknessesIndex']);
@@ -36,16 +37,21 @@ Route::get('/weaknesses/{id}', [WeaknessController::class, 'weaknessesShow']);
 // about page
 Route::get('/about', [PageController::class, 'about']);
 
-// Bosses
+// Bosses (authenticated users only)
 Route::middleware('auth.message')->group(function () {
-    Route::get('/bosses', [BossController::class, 'index']);
-    Route::get('/bosses/create', [BossController::class, 'create']);
-    Route::post('/bosses', [BossController::class, 'store']);
-    Route::get('/bosses/{id}', [BossController::class, 'show']);
-    Route::get('/bosses/{id}/edit', [BossController::class, 'edit']);
-    Route::patch('/bosses/{id}', [BossController::class, 'update']);
-    Route::delete('/bosses/{id}', [BossController::class, 'delete']);
+    Route::get('/bosses', [BossController::class, 'index'])->name('bosses.index');
+    Route::get('/bosses/{boss}', [BossController::class, 'show'])->whereNumber('boss');
+
+    Route::post('/bosses/{boss}/journal', [BossJournalController::class, 'storeOrUpdate'])->whereNumber('boss');
 });
 
+// Admin routes for managing bosses
+Route::middleware(['auth.message', 'can:admin-only'])->group(function () {
+    Route::get('/bosses/create', [BossController::class, 'create']);
+    Route::post('/bosses', [BossController::class, 'store']);
+    Route::get('/bosses/{boss}/edit', [BossController::class, 'edit'])->whereNumber('boss');
+    Route::patch('/bosses/{boss}', [BossController::class, 'update'])->whereNumber('boss');
+    Route::delete('/bosses/{boss}', [BossController::class, 'delete'])->whereNumber('boss');
+});
 
 

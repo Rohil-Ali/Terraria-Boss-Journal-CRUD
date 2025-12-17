@@ -1,4 +1,4 @@
-<x-layout title="Weaknesses" css="index.css">
+<x-layout title="Weaknesses" css="weaknessIndex.css">
     
     <h1>Weaknesses</h1>
 

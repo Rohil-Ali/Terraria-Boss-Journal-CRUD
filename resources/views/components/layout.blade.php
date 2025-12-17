@@ -41,7 +41,9 @@
         <li><a href="/dashboard">Home</a></li>
         @auth
         <li><a href="/bosses">Bosses</a></li>
+        @can('admin-only')
         <li><a href="/bosses/create">Add New Boss</a></li>
+        @endcan
         @endauth
         <li><a href="/weaknesses">Weaknesses</a></li>
         <li><a href="/about">About</a></li>

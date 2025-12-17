@@ -1,0 +1,48 @@
+.list {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* =========================
+   Weakness Entry
+   ========================= */
+
+.entry {
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.entry:hover {
+    background-color: #2a2a2a;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   Link Styling
+   ========================= */
+
+.entry a {
+    text-decoration: none;
+    color: #eaeaea;
+    font-size: 1.05rem;
+    display: block;
+}
+
+/* =========================
+   Optional Success Message
+   ========================= */
+
+.success-alert {
+    max-width: 600px;
+    margin: 0 auto 1.2rem auto;
+    padding: 0.8rem 1rem;
+    background-color: #1f3d2b;
+    border-left: 4px solid #3ddc84;
+    color: #d8ffe8;
+    border-radius: 4px;
+}

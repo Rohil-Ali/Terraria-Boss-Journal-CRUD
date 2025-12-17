@@ -1,0 +1,152 @@
+/* ============================= */
+/* Page layout */
+/* ============================= */
+
+.journal-form,
+.details {
+    margin: 20px auto;
+    padding: 20px 24px;
+    background-color: #ffffff;
+    border: 2px solid #2c3e50;
+    border-radius: 8px;
+    width: 650px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Headings spacing */
+h2 {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* ============================= */
+/* Journal form */
+/* ============================= */
+
+.journal-form {
+    background-color: #f9f6ef; /* journal parchment feel */
+}
+
+.journal-form .form-group {
+    margin-bottom: 16px;
+}
+
+.journal-form label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+}
+
+/* Checkboxes */
+.journal-form input[type="checkbox"] {
+    margin-right: 6px;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* Select dropdown */
+.journal-form select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    font-size: 0.9rem;
+    background-color: white;
+}
+
+/* Textarea */
+.journal-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    resize: vertical;
+    font-size: 0.9rem;
+    font-family: inherit;
+}
+
+/* Focus states */
+.journal-form select:focus,
+.journal-form textarea:focus {
+    outline: none;
+    border-color: #71bdde;
+}
+
+/* Save button */
+.journal-form .button {
+    display: block;
+    margin: 20px auto 0 auto;
+}
+
+/* ============================= */
+/* Boss details */
+/* ============================= */
+
+.details {
+    background-color: #ffffff;
+}
+
+.label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    color: #2c3e50;
+    font-size: 1.05rem;
+}
+
+.details p {
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* Weakness link */
+.details a {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.details a:hover {
+    text-decoration: underline;
+}
+
+/* ============================= */
+/* Action buttons */
+/* ============================= */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px auto;
+}
+
+.actions a,
+.actions form {
+    display: inline-block;
+}
+
+/* Buttons (reuse your existing style) */
+.button {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.button:hover {
+    background-color: #34495e;
+}
+
+/* Delete button */
+.delete-button {
+    background-color: #c0392b;
+}
+
+.delete-button:hover {
+    background-color: #e74c3c;
+}

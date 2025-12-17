@@ -12,7 +12,9 @@ class User extends Authenticatable
 
     public function bosses()
     {
-        return $this->hasMany(Boss::class);
+        return $this->belongsToMany(Boss::class)
+            ->withPivot(['defeated', 'favourite', 'difficulty_rating', 'notes'])
+            ->withTimestamps();
     }
     
     /** @use HasFactory<\Database\Factories\UserFactory> */

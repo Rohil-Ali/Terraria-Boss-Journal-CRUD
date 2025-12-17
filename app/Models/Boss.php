@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Boss extends Model
 {
 
-    public function user()
+    public function users()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsToMany(User::class)->withPivot(['defeated', 'favourite', 'difficulty_rating', 'notes'])->withTimestamps();
     }
 
     public function weakness()
@@ -17,13 +17,7 @@ class Boss extends Model
         return $this->belongsTo(Weakness::class);
     }
 
-    public function scopeSearch($query, $term)
-    {
-    if ($term) {
-        return $query->where('boss_name', 'like', "%$term%");
-    }
-    return $query;
-    }
+    
 
     public const BIOMES = ['forest', 'desert', 'snow', 'jungle', 'corruption', 'crimson',
         'hallow', 'ocean', 'underground', 'cavern', 'mushroom',
@@ -31,6 +25,13 @@ class Boss extends Model
         'meteor', 'sky', 'event-bloodmoon', 'event-solar-eclipse',
         'event-pumpkin-moon', 'event-frost-moon', 'event-martian-madness',];    
 
-    public const DIFFICULTY_RATINGS = ['Easy', 'Medium', 'Hard'];
+
+    protected $fillable = [
+        'boss_name',
+        'biome',
+        'boss_health',
+        'weakness_id',
+        'description',
+    ];
 
 }

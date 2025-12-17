@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             WeaknessSeeder::class,
             BossSeeder::class,
+            BossUserSeeder::class,
         ]);
     }
 }

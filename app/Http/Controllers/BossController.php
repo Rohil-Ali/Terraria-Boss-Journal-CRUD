@@ -11,8 +11,8 @@ class BossController extends Controller
 {
     function index(Request $request)
     {
-        // validation for search input
-        $validated = $request->validate([
+       
+        $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z\s]+$/'],
             'status' => ['nullable', 'in:all,defeated,undefeated'],
             'favourite' => ['nullable', 'boolean'],
@@ -22,8 +22,12 @@ class BossController extends Controller
             'search.max' => 'The search term cannot exceed 100 characters.'
         ]);
 
-        // $search = $validated['search'] ?? null;
-        return view('bosses.index', ['bosses' => $this->getBosses($validated), 'filters' => $validated]);
+        $bosses = $this->getBossesWithJournal($filters);
+
+        return view('bosses.index', [
+            'bosses' => $bosses,
+            'filters' => $filters,
+        ]);
     }
 
     function create()
@@ -37,33 +41,32 @@ class BossController extends Controller
         $validatedData = $this->validateBossData($request);
         $boss = new Boss();
         $this->addDataToBoss($boss, $validatedData);
-        return redirect('/bosses')->with('Success', 'Boss added to your journal successfully!');
+        return redirect('/bosses')->with('Success', 'Boss added to catalogue');
     }
 
-    function show($id)
+    public function show(Boss $boss)
     {
-        $boss = auth()->user()->bosses()->findOrFail($id);
-        return view('bosses.show', ['boss' => $boss]);
+        $boss->load(['weakness', 'users' => function ($query) {
+            $query->where('users.id', auth()->id());
+        }]);
+
+        return view('bosses.show', compact('boss'));
     }
 
-    function edit($id)
+    public function edit(Boss $boss)
     {
-        $boss = auth()->user()->bosses()->findOrFail($id);
         return view('bosses.edit', ['boss' => $boss, 'weaknesses' => Weakness::all()]);
     }
 
-    function update(Request $request, $id)
+    function update(Request $request, Boss $boss)
     {
         $validatedData = $this->validateBossData($request);
-        $boss = auth()->user()->bosses()->findOrFail($id);
-        $this->addDataToBoss($boss, $validatedData);
-
+        $boss->update($validatedData);
         return redirect('/bosses/' . $boss->id)->with('Success', 'Boss updated successfully!');
     }
 
-    function delete($id)
+    function delete(Boss $boss)
     {
-        $boss = auth()->user()->bosses()->findOrFail($id);
         $boss->delete();
         return redirect('/bosses')->with('Success', 'Boss deleted successfully!');
     }
@@ -71,7 +74,6 @@ class BossController extends Controller
     // ===================================================
     // HELPER FUNCTIONS
     // ===================================================
-    // validation function for boss input data
     private function validateBossData(Request $request)
     {
         $validatedData = $request->validate([
@@ -83,15 +85,8 @@ class BossController extends Controller
             ],
             'boss_health' => ['required', 'integer', 'min:1', 'max:1000000'],
             'weakness_id' => ['nullable', 'exists:weaknesses,id'],            
-            'notes' => ['nullable', 'string', 'max:1000', 'regex:/^[A-Za-z0-9\s\'\-,.]+$/'],
-            'difficulty_rating' => [
-                'required',
-                'string',
-                Rule::in(Boss::DIFFICULTY_RATINGS),
-            ],
-            'defeated' => ['nullable', 'boolean'],
-            'favourite' => ['nullable', 'boolean']
-        ], [
+            'description' => ['nullable', 'string', 'max:1000', 'regex:/^[A-Za-z0-9\s\'\-,.]+$/'],
+            ], [
             // Validation messages
             // Boss Name
             'boss_name.required' => 'Please enter a boss name.',
@@ -111,18 +106,10 @@ class BossController extends Controller
             // Weakness
             'weakness_id.exists' => 'The selected weakness is invalid.',
 
-            // Notes
-            'notes.regex' => 'Notes may only contain letters, numbers, spaces, apostrophes, commas, hyphens, and periods.',
-            'notes.max' => 'Notes cannot exceed 1000 characters.',
-
-            // Difficulty Rating
-            'difficulty_rating.required' => 'Please select a difficulty rating.',
-            'difficulty_rating.in' => 'The selected difficulty rating is invalid.',
+            // Description
+            'description.regex' => 'Notes may only contain letters, numbers, spaces, apostrophes, commas, hyphens, and periods.',
+            'description.max' => 'Notes cannot exceed 1000 characters.',
         ]);
-
-        // handles unchecked checkboxes. if it doesnt exist in request, then it is created and set to false.
-        $validatedData['defeated'] = $request->has('defeated');
-        $validatedData['favourite'] = $request->has('favourite');
 
         return $validatedData;
     }
@@ -134,48 +121,53 @@ class BossController extends Controller
         $boss->biome = $validatedData['biome'];
         $boss->boss_health = $validatedData['boss_health'];
         $boss->weakness_id = $validatedData['weakness_id'] ?? null;
-        $boss->notes = $validatedData['notes'] ?? null;
-        $boss->difficulty_rating = $validatedData['difficulty_rating'];
-        $boss->defeated = $validatedData['defeated'];
-        $boss->favourite = $validatedData['favourite'];
-        if (!$boss->exists) {
-            $boss->user_id = auth()->id();
-        }
+        $boss->description = $validatedData['description'] ?? null;
         $boss->save();
     }
  
     // gets the bosses and paginates them. 
-    private function getBosses(array $filters)
+   private function getBossesWithJournal(array $filters)
     {
-        // pagination settings
-        $perPage = 7;
+        $perPage = 9;
 
-        $query = auth()->user()
-        ->bosses()
-        ->orderBy('boss_name', 'asc');
+        $query = Boss::query()
+            ->with('weakness')
+            ->with(['users' => function ($q) {
+                $q->where('users.id', auth()->id());
+            }])
+            ->orderBy('boss_name');
 
-        // Search filter
+        // Search
         if (!empty($filters['search'])) {
-            $query->search($filters['search']);
+            $query->where('boss_name', 'like', '%' . $filters['search'] . '%');
         }
 
-        // Defeated filter
-        if (!empty($filters['status']) && $filters['status'] !== 'all') {
-            $query->where('defeated', $filters['status'] === 'defeated');
+        // ONLY apply whereHas if at least one pivot filter is active
+        if (
+            (!empty($filters['status']) && $filters['status'] !== 'all') ||
+            (!empty($filters['difficulty'])) ||
+            (!empty($filters['favourite']))
+        ) {
+            $query->whereHas('users', function ($q) use ($filters) {
+
+                $q->where('users.id', auth()->id());
+
+                if (!empty($filters['status']) && $filters['status'] !== 'all') {
+                    $q->where('boss_user.defeated', $filters['status'] === 'defeated');
+                }
+
+                if (!empty($filters['difficulty'])) {
+                    $q->where('boss_user.difficulty_rating', $filters['difficulty']);
+                }
+
+                if (!empty($filters['favourite'])) {
+                    $q->where('boss_user.favourite', 1);
+                }
+            });
         }
 
-        // Favourite filter
-        if (isset($filters['favourite'])) {
-            $query->where('favourite', true);
-        }
-
-        // Difficulty filter
-        if (!empty($filters['difficulty'])) {
-            $query->where('difficulty_rating', $filters['difficulty']);
-        }
-
-        return $query
-            ->paginate($perPage)
-            ->appends($filters);
+        return $query->paginate($perPage)->appends($filters);
     }
+
+
 }
