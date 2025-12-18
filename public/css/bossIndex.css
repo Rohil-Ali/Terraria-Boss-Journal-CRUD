@@ -1,3 +1,13 @@
+.content-container {
+  flex: 1;                       
+  background-color: var(--bg-color);
+  padding: 20px;
+  width: min(90vw, 1200px);
+  margin: 40px auto;
+  border-radius: 12px;
+  overflow-y: auto;    
+}
+
 /* Boss list container */
 .boss-grid {
   display: grid;
