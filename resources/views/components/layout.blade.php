@@ -17,9 +17,10 @@
     @if ($css)
       <link href="{{asset('css/' . $css)}}" rel="stylesheet" />
     @endif
+    
   </head>
   <body>
-    <div class="page-bg"></div>
+    <div class="site-background"></div>
     <nav class='main-nav'>
 
       <!-- user information -->

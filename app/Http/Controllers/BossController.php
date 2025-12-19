@@ -128,7 +128,7 @@ class BossController extends Controller
     // gets the bosses and paginates them. 
    private function getBossesWithJournal(array $filters)
     {
-        $perPage = 9;
+        $perPage = 6;
 
         $query = Boss::query()
             ->with('weakness')
