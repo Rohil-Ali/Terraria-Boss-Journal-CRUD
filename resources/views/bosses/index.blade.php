@@ -38,8 +38,8 @@
                 </div>
 
                 <div class="filter-group">
-                    <button type="submit" class="filter-btn">Apply filters</button>
-                    <a href="/bosses" class="filter-btn reset-filters">Reset filters</a>
+                    <button type="submit" class="btn filter-btn">Apply filters</button>
+                    <a href="/bosses" class="btn filter-btn reset-filter-btn">Reset filters</a>
                 </div>
             </form>
         </div>

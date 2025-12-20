@@ -52,9 +52,9 @@ class AuthController extends Controller
     }
 
     // register page 
-    function registerIndex() {
-        return view('auth.register');
-    }
+    // function registerIndex() {
+    //     return view('auth.register');
+    // }
 
 
     public function register(Request $request)

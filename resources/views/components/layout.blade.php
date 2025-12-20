@@ -102,22 +102,19 @@
     </nav>
 
     <!-- display error messages -->
-    
-
-
     <div class="alerts">
       @auth
       @error('search')
-        <p class='search-error-messages'>{{ $message }}</p>
+        <p class='messages search-error-messages'>{{ $message }}</p>
       @enderror
       @endauth
 
       @if (session('error'))
-        <div class="error-messages">{{ session('error') }}</div>
+        <div class="messages error-messages">{{ session('error') }}</div>
       @endif
 
       @if (session('Success'))
-        <div class="success-alert">{{ session('Success') }}</div>
+        <div class="messages success-alert">{{ session('Success') }}</div>
       @endif
     </div>
     

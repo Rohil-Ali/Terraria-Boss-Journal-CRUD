@@ -1,10 +1,10 @@
 :root {
-  --bg-color: #ebe1be;
+  --bg-primary: #ebe1be;
+  --bg-secondary: #c4b294;
+  --bg-tertiary: #6e5e4a;
   --border-brown: #5a4a2f;
-  --btn-bg: #c4b294;
   --btn-hover: #a88d5e;
   --text-dark: #3b2f1a;
-  --wood-brown: #6e5e4a;
   --font-main: 'Brush Script MT', cursive;
 }
 
@@ -41,8 +41,26 @@
 }
 
 /* ----------------------------------- */
+/* global styles for all pages */
+/* ----------------------------------- */
+.content-container {
+  flex: 1;                       
+  background-color: var(--bg-primary);
+  padding: 20px;
+  width: min(90vw, 1200px);
+  margin: 40px auto 0 auto;
+  border-radius: 12px 12px 0 0;
+  border: 2px solid var(--border-brown);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);  
+}
+
+h1 {
+  text-align: center;
+  margin: 20px 0;
+}
+
+
 /* errors */
-/* ---------------------------------- */
 .alerts {
   display: flex;
   flex-direction: column;
@@ -52,9 +70,7 @@
   padding: 0 5%;
 }
 
-.success-alert,
-.error-messages,
-.search-error-messages {
+.messages {
   padding: 10px 24px;
   border: 2px solid var(--border-brown); 
   border-radius: 6px;
@@ -83,11 +99,9 @@
   color: #664d03;
 }
 
-/* ----------------------------------- */
 /* buttons */
-/* -------------------------------- */
 .btn {
-  background-color: var(--btn-bg);
+  background-color: var(--bg-secondary);
   border: 2px solid var(--border-brown);
   border-radius: 10px;
   color: black;
@@ -106,17 +120,16 @@
   text-align: center;
 }
 
-.logout-btn:hover, 
-.login-btn:hover, 
-.search-button:hover,
-.filter-btn:hover,
-.filter-select:hover {
+.btn:hover{
   background-color: var(--btn-hover);
   transform: translateY(-1px);
 }
 
+/* ----------------------------------- */
+/* navigation bar */
+/* ---------------------------------- */
 nav {
-  background-color: var(--bg-color);
+  background-color: var(--bg-primary);
   display: grid;
   grid-template-columns: 1fr auto 1fr; 
   align-items: center;
@@ -217,7 +230,7 @@ nav {
   height: 32px;
   padding: 4px 10px; 
   
-  background-color: var(--btn-bg); 
+  background-color: var(--bg-secondary); 
   border: 2px solid var(--border-brown);
   border-radius: 10px;
   
@@ -236,25 +249,6 @@ nav {
   color: var(--text-dark);
   font-size: 0.9em;
   opacity: 0.6;
-}
-
-/* ----------------------------------- */
-/* global styles for all pages */
-/* ----------------------------------- */
-.content-container {
-  flex: 1;                       
-  background-color: var(--bg-color);
-  padding: 20px;
-  width: min(90vw, 1200px);
-  margin: 40px auto 0 auto;
-  border-radius: 12px 12px 0 0;
-  border: 2px solid var(--border-brown);
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3);  
-}
-
-h1 {
-  text-align: center;
-  margin: 20px 0;
 }
 
 /* -------------------------------- */

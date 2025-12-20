@@ -23,7 +23,7 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout']);
 
 // register
-Route::get('/register', [AuthController::class, 'registerIndex']);
+// Route::get('/register', [AuthController::class, 'registerIndex']);
 Route::post('/register', [AuthController::class, 'register']);
 
 // --------------------------------------------------
