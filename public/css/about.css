@@ -1,55 +1,52 @@
-/* --- Typography & Headers --- */
-h1 {
-  text-align: center;
-  color: black;
-  font-size: 2.5em;
-  margin-bottom: 30px;
-  
-  /* Adds a decorative "double underline" style */
-  padding-bottom: 15px;
-  border-bottom: 4px double var(--border-brown);
-}
-
-/* Section blocks */
-.about-section {
-  background-color: var(--btn-bg);
-  border: 2px solid var(--border-brown);
-  border-radius: 10px;
-
-  padding: 1.5em 2em;
-  margin: 1.5em auto;
-
-  max-width: 900px;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.15);
-}
-
-/* Paragraph styling */
-.about-section p {
-  font-size: 1.1em;
-  line-height: 1.6;
-  color: black;
-}
-
-/* Sub-heading */
+/* Section headings */
 .content-container h2 {
-  margin-top: 2em;
-  margin-bottom: 0.8em;
-  text-align: center;
-  font-size: 1.6em;
-  color: black;
+    text-align: center;
+    font-size: 1.7em;
+    margin: 2em 0 1em 0;
 }
 
-/* Responsive tweaks */
+/* About sections */
+.about-section {
+    max-width: 900px;
+    margin: 0 auto 2em auto;
+
+    background-color: var(--bg-secondary);
+    border: 2px solid var(--border-brown);
+    border-radius: 10px;
+
+    padding: 1.8em 2.2em;
+
+    box-shadow:
+        inset 0 1px 2px rgba(0,0,0,0.15),
+        0 3px 6px rgba(0,0,0,0.2);
+}
+
+/* Paragraph text */
+.about-section p {
+    font-size: 1.15em;
+    line-height: 1.6;
+    font-weight: 600;
+}
+ 
+
+/* ---------------------------- */
+/* Responsive */
+/* ---------------------------- */
+
 @media (max-width: 600px) {
-  .about-section {
-    padding: 1.2em 1.2em;
-  }
+    .content-container h1 {
+        font-size: 1.9em;
+    }
 
-  .content-container h1 {
-    font-size: 1.8em;
-  }
+    .content-container h2 {
+        font-size: 1.4em;
+    }
 
-  .content-container h2 {
-    font-size: 1.4em;
-  }
+    .about-section {
+        padding: 1.4em 1.4em;
+    }
+
+    .about-section p {
+        font-size: 1em;
+    }
 }

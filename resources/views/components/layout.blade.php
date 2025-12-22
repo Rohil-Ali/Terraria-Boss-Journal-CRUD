@@ -43,9 +43,10 @@
       </div>
       
       <!-- navigation link -->
+       
       <div class="nav-center">
         <ul class='nav-links'>
-
+          @auth
           <li class='nav-item'>
             <a href="/dashboard">
               <img src="{{asset('images/icons/home.png')}}" alt="Home" class="nav-icon"/>
@@ -53,7 +54,7 @@
             </a>
           </li>
 
-          @auth
+          
           <li class='nav-item'>
             <a href="/bosses">
               <img src="{{asset('images/icons/boss.webp')}}" alt="Bosses" class="nav-icon"/>

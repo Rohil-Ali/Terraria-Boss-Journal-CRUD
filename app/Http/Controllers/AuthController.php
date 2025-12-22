@@ -16,10 +16,10 @@ class AuthController extends Controller
     // login
     public function login(Request $request)
     {
-        $validatedData = $request->validate(
+        $validatedData = $request->validateWithBag('login',
             [
                 'email' => ['required', 'email', 'max:255'],
-                'password' => ['required', 'string'],
+                'password' => ['required', 'string', 'min:8'],
             ],
             [
                 // Email
@@ -29,6 +29,7 @@ class AuthController extends Controller
 
                 // Password
                 'password.required' => 'Please enter your password.',
+                'password.min' => 'Your password must be at least 8 characters long.'
             ]
         );
 
@@ -39,7 +40,7 @@ class AuthController extends Controller
 
         return back()->withErrors([
             'login' => 'The provided login credentials are incorrect.',
-        ])->onlyInput('email');
+        ], 'login')->onlyInput('email');
     }
 
     // logout
@@ -51,19 +52,14 @@ class AuthController extends Controller
         return redirect('/login');
     }
 
-    // register page 
-    // function registerIndex() {
-    //     return view('auth.register');
-    // }
-
-
     public function register(Request $request)
     {
-        $validatedData = $request->validate(
+        $validatedData = $request->validateWithBag('register',
             [
                 'name' => ['required', 'string', 'max:255', 'regex:/^[A-Za-z\s]+$/'],
-                'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+                'register-email' => ['required', 'email', 'max:255', 'unique:users,email'],
                 'password' => ['required', 'string', 'min:8', 'confirmed'],
+                'password_confirmation' => ['required', 'string', 'min:8']
             ],
             [
                 // Name
@@ -72,21 +68,26 @@ class AuthController extends Controller
                 'name.max' => 'Your name cannot exceed 255 characters.',
 
                 // Email
-                'email.required' => 'Please enter an email address.',
-                'email.email' => 'Please enter a valid email address.',
-                'email.unique' => 'An account with this email already exists.',
-                'email.max' => 'Email address cannot exceed 255 characters.',
+                'register-email.required' => 'Please enter an email address.',
+                'register-email.email' => 'Please enter a valid email address.',
+                'register-email.unique' => 'An account with this email already exists.',
+                'register-email.max' => 'Email address cannot exceed 255 characters.',
 
                 // Password
                 'password.required' => 'Please enter a password.',
                 'password.min' => 'Your password must be at least 8 characters long.',
                 'password.confirmed' => 'Passwords do not match.',
+
+                // Password Confirmation
+                'password_confirmation.required' => 'Please confirm your password.',
+                'password_confirmation.min' => 'Your password confirmation must be at least 8 characters long.'
+
             ]
         );
 
         $user = new User();
         $user->name = $validatedData['name'];
-        $user->email = $validatedData['email'];
+        $user->email = $validatedData['register-email'];
         $user->password = Hash::make($validatedData['password']);
         $user->save();
 

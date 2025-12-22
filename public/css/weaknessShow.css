@@ -1,36 +1,65 @@
 
+/* Main details panel */
 .details {
-    max-width: 700px;
-    margin: 0 auto;
-    background-color: #1e1e1e;
+    max-width: 850px;
+    margin: 0 auto 2.5em auto;
+
+    background-color: var(--bg-secondary);
+    border: 2px solid var(--border-brown);
     border-radius: 10px;
-    padding: 1.5rem 1.8rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+
+    padding: 2em 2.4em;
+
+    box-shadow:
+        inset 0 1px 2px rgba(0,0,0,0.15),
+        0 3px 6px rgba(0,0,0,0.2);
 }
 
-/* =========================
-   Detail Rows
-   ========================= */
+/* Section headings */
+.details h2 {
+    font-size: 1.4em;
+    margin-top: 1.6em;
+    margin-bottom: 0.4em;
+}
 
+/* Decorative heading underline */
+.details h2 span {
+    border-bottom: 2px solid var(--border-brown);
+    padding-bottom: 2px;
+}
+
+.details h2:first-of-type {
+    margin-top: 0;
+}
+
+/* Paragraph text */
 .details p {
-    font-size: 1rem;
-    color: #e0e0e0;
+    font-size: 1.1em;
     line-height: 1.6;
-}
-
-/* Label styling */
-.details span {
     font-weight: 600;
-    color: #9bdcff;
-    margin-right: 0.3rem;
+    opacity: 0.95;
 }
 
-/* =========================
-   Footer Spacer
-   ========================= */
+/* ---------------------------- */
+/* Buttons */
+/* ---------------------------- */
 
-#footer-style {
-    height: 3rem;
+.actions {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
 }
+
+.back-btn {
+
+    height: auto;         
+    font-size: 1.1em;     
+    text-decoration: none;
+    
+    padding: 10px 30px;
+}
+
+
+
+
+

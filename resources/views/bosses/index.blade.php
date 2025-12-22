@@ -84,7 +84,7 @@
             @endforeach
         </div>
 
-        <div class="pagination">
+        <div class="pagination-container">
             {{ $bosses->links('pagination::default') }}
         </div>
     </main>

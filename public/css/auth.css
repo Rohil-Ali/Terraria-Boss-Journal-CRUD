@@ -90,8 +90,15 @@ h1 {
 .form-actions {
   margin-top: 10px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.form-actions p {
+  margin-top: 1em;
+  color: black;
+  font-weight: bold;
 }
 
 .btn-sign-in, .btn-register {
@@ -107,7 +114,6 @@ h1 {
 /* Error Messages */
 /* ----------------------------------- */
 
-/* Error messages under specific inputs */
 .auth-error-messages {
   font-size: 0.85em;
   color: #5a1a1a; 
