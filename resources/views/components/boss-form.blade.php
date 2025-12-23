@@ -9,8 +9,7 @@
 ])
 
 @auth
-<h2>General Info</h2>
-
+<div class="boss-form-container">
 <form method="POST" action="{{ $action }}" class="boss-form">
   @csrf
   @if ($method !== 'POST')
@@ -23,18 +22,18 @@
   @endif
 
   <!-- Boss Name -->
-  <div class="form-group">
+  <div class="form-group boss-name">
     <label for="boss_name">Boss Name:</label>
     <input
       type="text"
       id="boss_name"
       name="boss_name"
-      placeholder="Enter the boss name - Letters and periods only"
+      placeholder="Enter the boss name"
       value="{{ old('boss_name', $boss->boss_name ?? '') }}"
     />
 
     @error('boss_name')
-      <p class='error-messages'>{{ $message }}</p>
+      <p class='messages error-messages'>{{ $message }}</p>
     @enderror
   </div>
 
@@ -67,26 +66,9 @@
     </select>
 
     @error('biome')
-      <p class='error-messages'>{{ $message }}</p>
+      <p class='messages error-messages'>{{ $message }}</p>
     @enderror
   </div>
-
-  <!-- Boss Health -->
-  <div class="form-group">
-    <label for="boss_health">Boss Health (HP):</label>
-    <input
-      type="text"
-      id="boss_health"
-      name="boss_health"
-      min="1"
-      placeholder="Enter the boss's health - Range: 1 - 1,000,000"
-      value="{{ old('boss_health', $boss->boss_health ?? '') }}"
-    />
-
-    @error('boss_health')
-      <p class='error-messages'>{{ $message }}</p>
-    @enderror
-  </div>  
 
   <!-- Weakness -->
   <div class="form-group">
@@ -103,30 +85,47 @@
     </select>
 
     @error('weakness_id')
-      <p class="error-messages">{{ $message }}</p>
+      <p class="messages error-messages">{{ $message }}</p>
     @enderror
   </div>
 
-  <!-- Description -->
+  <!-- Boss Health -->
   <div class="form-group">
+    <label for="boss_health">Boss Health (HP):</label>
+    <input
+      type="text"
+      id="boss_health"
+      name="boss_health"
+      min="1"
+      placeholder="Boss health"
+      value="{{ old('boss_health', $boss->boss_health ?? '') }}"
+    />
+
+    @error('boss_health')
+      <p class='messages error-messages'>{{ $message }}</p>
+    @enderror
+  </div>  
+
+  <!-- Description -->
+  <div class="form-group boss-description">
     <label for="description">Description:</label>
-    <textarea id="description" name="description" rows="4" placeholder="Write any notes. (Optional)">{{ old('description', $boss->description ?? '') }}</textarea>
+    <textarea id="description" name="description" rows="4" placeholder="Write boss description. (Optional)">{{ old('description', $boss->description ?? '') }}</textarea>
   
     @error('description')
-      <p class='error-messages'>{{ $message }}</p>
+      <p class='messages error-messages'>{{ $message }}</p>
     @enderror
   </div>
 
   <!-- Buttons -->
   <div class="form-actions">
-    <button type="submit">{{ $buttonText }}</button>
+    <button type="submit" class="btn add-btn">{{ $buttonText }}</button>
     <a href="{{ $cancelUrl }}">
-        <button type="button">Go Back</button>
+        <button type="button" class="btn back-btn">Go Back</button>
     </a>
   </div>
 </form>
 @endauth
 @guest
-<p>Please <a href="/login">log in</a> as admin to see manage bosses.</p>
+  <p>Please <a href="/login">log in</a> as admin to manage bosses.</p>
 @endguest
-<div id='footer-style'></div>
+</div>

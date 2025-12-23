@@ -65,8 +65,6 @@
                 </div>
                 
                 <div class="boss-card-section-2">
-                    <!-- make this a button later -->
-
                     @if ($journal?->defeated)
                         <span class="status defeated">Defeated</span>
                     @else

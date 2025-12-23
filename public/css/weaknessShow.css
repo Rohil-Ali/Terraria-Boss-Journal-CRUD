@@ -1,65 +1,95 @@
+:root {
+    --red-font: #8b2323;
+}
 
-/* Main details panel */
+/* ----------------
+   main container
+   ---------------- */
+.content-container {
+    background-color: var(--bg-tertiary);
+    max-width: 900px; 
+}
+
+h1 {
+    color: var(--font-color-brown);
+    margin-bottom: 1em;
+    text-shadow: 2px 2px 0px #000;
+
+}
+
+/* ---------------
+   detail panels
+   ---------------*/
 .details {
-    max-width: 850px;
+    background-color: var(--parchment);
+    
     margin: 0 auto 2.5em auto;
+    padding: 40px;
 
-    background-color: var(--bg-secondary);
-    border: 2px solid var(--border-brown);
-    border-radius: 10px;
-
-    padding: 2em 2.4em;
-
-    box-shadow:
-        inset 0 1px 2px rgba(0,0,0,0.15),
-        0 3px 6px rgba(0,0,0,0.2);
+    border-radius: 2px 15px 5px 25px; 
+    border: 3px solid rgba(139, 69, 19, 0.3); 
+    
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);       
 }
 
-/* Section headings */
+/* Section Headings */
 .details h2 {
-    font-size: 1.4em;
-    margin-top: 1.6em;
-    margin-bottom: 0.4em;
-}
-
-/* Decorative heading underline */
-.details h2 span {
-    border-bottom: 2px solid var(--border-brown);
-    padding-bottom: 2px;
+    font-size: 1.6em;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-weight: bold;
+    color: var(--red-font); 
 }
 
 .details h2:first-of-type {
     margin-top: 0;
 }
 
-/* Paragraph text */
-.details p {
-    font-size: 1.1em;
-    line-height: 1.6;
-    font-weight: 600;
-    opacity: 0.95;
+.details h2 span {
+    border-bottom: 3px solid rgba(139, 35, 35, 0.3);
+    padding-bottom: 2px;
 }
 
-/* ---------------------------- */
-/* Buttons */
-/* ---------------------------- */
+.details p {
+    font-size: 1.3em;
+    line-height: 1.6;
+    font-weight: 500;
+    font-style: italic; 
+    border-bottom: 1px dashed rgba(90, 74, 47, 0.3);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
 
+.details p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+
+/* ---------
+   buttons
+   ---------- */
 .actions {
-    margin-top: 50px;
+    margin-top: 40px;
     display: flex;
     justify-content: center;
 }
 
 .back-btn {
-
-    height: auto;         
-    font-size: 1.1em;     
-    text-decoration: none;
-    
-    padding: 10px 30px;
+    background-color: var(--parchment);
 }
 
-
-
-
-
+/* ----------------
+   media queries
+   ---------------- */
+@media (max-width: 600px) {
+    .content-container {
+        padding: 20px;
+    }
+    
+    .details {
+        padding: 25px;
+    }
+    
+    h1 { font-size: 2.2em; }
+}

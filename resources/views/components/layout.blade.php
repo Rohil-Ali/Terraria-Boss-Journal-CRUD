@@ -43,7 +43,6 @@
       </div>
       
       <!-- navigation link -->
-       
       <div class="nav-center">
         <ul class='nav-links'>
           @auth

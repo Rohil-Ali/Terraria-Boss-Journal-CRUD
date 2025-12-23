@@ -1,92 +1,96 @@
-/* --- Header Styling --- */
-h1 {
-    text-align: center;
-    font-size: 2.5em;
-    margin-bottom: 30px;
-    padding-bottom: 15px;
-    border-bottom: 4px double var(--border-brown);
-}
 
+/* grid container */
 .weakness-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.2em; 
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
     padding-bottom: 20px;
 }
 
+/* weakness card */
 .weakness-entry {
     background-color: var(--bg-secondary);
-    border: 2px solid var(--border-brown);
-    border-radius: 10px;
-    
-    padding: 20px;
-    
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    
+    border: 4px solid var(--border-brown);
+    border-radius: 12px;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.2), 0 10px 10px rgba(0,0,0,0.3);
+    padding: 25px;
     display: flex;
     flex-direction: column;
-    
     height: 100%;    
-    min-height: 250px; 
+    min-height: 220px; 
+    transition: transform 0.15s ease;
+    position: relative;
+}
+
+.weakness-entry:hover {
+    transform: translateY(-5px);
+    background-color: var(--border-secondary); 
 }
 
 .weakness-entry a {
     text-decoration: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 15px;
     height: 100%;
     position: relative;
 }
 
-.weakness-entry:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-    background-color: var(--btn-hover);
-}
-
+/* title */
 .weakness-name {
     font-family: inherit;
-    font-size: 1.4em;
+    font-size: 1.5em;
     font-weight: bold;
     color: black;
-    display: block;
-    line-height: 1.2;
+    line-height: 1.1;
+    border-bottom: 2px dashed rgba(90, 74, 47, 0.3);
+    padding-bottom: 10px;
 }
 
+/* description */
 .weakness-description {
     font-family: inherit;
-    font-size: 1em; 
+    font-size: 1.1em; 
     color: black;
     font-weight: 600;
-    opacity: 0.9;
-    display: block;
     line-height: 1.4;
+    flex-grow: 1; 
 }
 
 .weakness-name::before {
   content: "✦ ";
-  color: var(--border-brown);
+  color: #8b2323; /* Dark Red Star */
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
   font-size: 0.8em;
+  opacity: 0.7;
   vertical-align: middle;
 }
 
-/* Creates the Arrow */
 .weakness-entry a::after {
     content: "➜";           
     position: absolute;     
-    bottom: 0px;            
-    right: 5px;            
+    bottom: -5px;            
+    right: 0px;            
     
-    font-size: 1.5em;      
-    color: var(--border-brown);
-    opacity: 0.6;          
+    font-size: 1.8em;      
+    color: #8b2323; /* Dark Red Arrow */
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.2);
+    
+    opacity: 0.7;          
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* Move the arrow when hovering the card */
 .weakness-entry:hover a::after {
     transform: translateX(5px); 
     opacity: 1;                 
+}
+
+/* ------------------ */
+/* media queries */
+/* -------------------- */
+
+@media (max-width: 500px) {
+    .weakness-grid {
+        grid-template-columns: 1fr; 
+    }
 }

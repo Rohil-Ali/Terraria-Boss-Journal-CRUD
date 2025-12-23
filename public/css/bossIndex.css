@@ -1,22 +1,29 @@
-/* search result */
+
+/* Search Result Title */
 .search-results {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  font-size: 1.5em;
+  color: #3b2f1a;
 }
 
-/* ----------------------- */
-/* filter */
-/* ----------------------- */
+/* -------------------
+   filter section
+   ---------------------- */
 .filters-container {
-  background-color: var(--bg-tertiary);
-  border: 2px solid var(--border-brown);
-  border-radius: 8px;
-  margin: 0 auto 2em auto;
-  padding: 10px 2em;
+  background-color: var(--bg-tertiary); 
+  border: 4px solid var(--border-brown);
+  border-top-color: var(--border-secondary);
+  border-left-color: var(--border-secondary);
+  border-radius: 12px;
+  
+  margin: 0 auto 3em auto;
+  padding: 25px 30px;
+  
+  box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 15px 20px rgba(0,0,0,0.4);
+    
   min-width: 260px;
   max-width: max-content;
-  color: white;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
 }
 
 .filter-form {
@@ -30,164 +37,188 @@
 .filter-group {
   display: flex;
   flex-direction: column;
-  padding: 1em 0px 1em 0px;
+  gap: 8px;
 }
 
-/* filter labels and inputs */
 .filter-label {
-  font-size: 1.1em;
-  margin-bottom: 6px;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: white; 
+  text-shadow: 1px 1px 0 #000;
 }
-
 
 .filter-select {
-  padding: 6px 10px;
-  font-size: 1em;
+  padding: 8px 12px;
   font-family: inherit;
+  font-size: 1.1em;
   font-weight: 700;
+  
+  background-color: var(--bg-primary); 
+  color: #3b2f1a;
+  
   border: 2px solid var(--border-brown);
-  background-color: var(--bg-secondary); 
   border-radius: 10px;
   cursor: pointer;
 }
 
 .filter-select:hover {
-  background-color: var(--btn-hover);
-  transform: translateY(-1px);
+  background-color: #fff;
 }
 
 .filter-checkbox {
-  width: 20px;
-  height: 20px;
-  accent-color:  var(--bg-secondary);
+  width: 24px;
+  height: 24px;
+  accent-color: var(--bg-primary);
   cursor: pointer;
+  vertical-align: middle;
 }
 
+/* -----------
+   buttons
+   ----------- */
 .filter-btn {
   background-color: var(--bg-secondary);
-  border: 2px solid var(--border-brown);
-  border-radius: 10px;
-  color: black;
   
+  color: #3b2f1a;
   font-family: inherit;
-  font-size: 1em;
+  font-weight: bold;
+  font-size: 1.1em;
   text-align: center;
 
-  padding: 6px 16px;
+  padding: 8px 20px;
   cursor: pointer;
   text-decoration: none;
-  height: 38px;
+  height: auto;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.filter-btn {
-  font-size: 1em;
-  padding: 6px 16px;
-  height: 38px;
-}
-
-.reset-filters-btn {
-  background-color: #c72424;
+.reset-filter-btn {
+  background-color: #8b2323;
   color: white;
-  margin-top: 2px;
+  border-color: #5a1a1a;
+  border-top-color: #c04e4e;
+  border-left-color: #c04e4e;
+  box-shadow: 0 4px 0 #5a1a1a;
+  margin-top: 10px;
 }
 
-/* ----------------------------- */
-/* Boss list container */
-/* ------------------------------ */
+.reset-filter-btn:hover {
+  background-color: #c04e4e;
+  box-shadow: 0 2px 0 #5a1a1a;
+}
+
+/* --------------
+   boss grid
+   ------------- */
 .boss-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.2rem;
+  gap: 25px;
   max-width: 1100px;
   margin: 20px auto;
-  padding: 0 1rem;
+  padding: 0 1em;
 }
 
 .boss-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
   background-color: var(--bg-secondary); 
-  border: 2px solid var(--border-brown);
-  border-radius: 10px;
-  padding: 14px;
-  min-height: 220px;
+  border: 4px solid var(--border-brown);
+  border-radius: 12px;
+  
+  box-shadow: 0 6px 0 rgba(0,0,0,0.2), 0 10px 10px rgba(0,0,0,0.3);
+  
+  padding: 18px;
+  min-height: 240px;
   text-decoration: none;
-  color: var(--text-dark);
-  box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: #3b2f1a;
+  transition: transform 0.15s ease;
 }
 
 .boss-card:hover {
-  transform: translateY(-3px);
-  background-color: var(--btn-hover);
+  transform: translateY(-5px);
+  background-color: var(--btn-hover); 
 }
 
 .boss-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  
+  border-bottom: 2px dashed rgba(90, 74, 47, 0.4);
+  padding-bottom: 10px;
+}
+
+.boss-card-header img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.3));
 }
 
 .boss-card-header h3 {
-  font-size: 1.1em;
-  margin-bottom: .7em;
+  font-size: 1.3em;
+  margin: 0;
+  color: #3b2f1a;
 }
 
 .tag {
-  padding: 3px 8px;
-  font-size: 0.9rem;
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.85rem;
   border-radius: 10px;
-  font-weight: bold;
-  color: white;
   background-color: var(--bg-tertiary);
+  margin-top: 5px;
+  color: white;
+  font-weight: bold;
 }
 
-.tag.easy {
-  background-color: #b6e3a8;
-  color: black
-}
+.tag.easy { background-color: #b6e3a8; color: #1a441a; }
+.tag.medium { background-color: #ffd27d; color: #5a3a00; }
+.tag.hard { background-color: #f4a6a6; color: #5a1a1a; }
 
-.tag.medium {
-  background-color: #ffd27d;
-  color: black
-}
-
-.tag.hard {
-  background-color: #f4a6a6;
-  color: black
-}
-
+/* Boss Card Footer */
 .boss-card-section-2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 1em;
+  margin-top: auto; 
+  
+  background-color: rgba(0,0,0,0.05); 
+  padding: 8px;
+  border-radius: 6px;
 }
 
 .star {
-  font-size: 1.2rem;
+  font-size: 1.4em;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
 }
 
 .status {
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
 }
 
-.status.defeated {
-  color: #15803d;
-}
+.status.defeated { color: #15803d; text-shadow: 0 1px 0 rgba(255,255,255,0.4); }
+.status.not-defeated { color: #b91c1c; }
 
-.status.not-defeated {
-  color: #b91c1c;
-}
-
-/* ------------------- */
-/* Pagination */
-/* ------------------- */
-
-
+/* ------------
+   pagination
+   ------------ */
 .pagination-container nav {
   border: none;
   display: flex;
   justify-content: center;
+  margin-top: 30px;
 }
 
 .pagination-container ul {
@@ -197,78 +228,91 @@
   list-style: none;
 }
 
-/* links + current page */
+/* number tiles */
 .pagination-container a,
 .pagination-container span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  min-width: 38px;
-  height: 38px;
-
+  min-width: 42px;
+  height: 42px;
   padding: 0 12px;
 
   font-family: inherit;
-  font-size: 1em;
-  font-weight: 600;
+  font-size: 1.1em;
+  font-weight: 700;
 
   background-color: var(--bg-secondary);
   border: 2px solid var(--border-brown);
-  border-radius: 8px;
+  border-bottom-width: 4px;
+  border-radius: 6px;
 
-  color: var(--text-dark);
+  color: #3b2f1a;
   text-decoration: none;
-
-  box-shadow: 0 2px 3px rgba(0,0,0,0.2);
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: all 0.3s;
 }
 
 .pagination-container a:hover {
-  background-color: var(--btn-hover);
-  transform: translateY(-1px);
+  background-color: var(--border-secondary);
+  transform: translateY(2px);
+  border-bottom-width: 2px; 
 }
 
-/* active page */
 .pagination-container .active span {
   background-color: var(--bg-tertiary);
-  color: white;
+  color: #f3e9d2;
+  border-color: #3b2f1a;
   cursor: default;
 }
 
-/* disabled arrows */
+/* disabled */
 .pagination-container .disabled span {
-  opacity: 0.45;
+  opacity: 0.5;
   cursor: not-allowed;
+  border-bottom-width: 2px;
+  background-color: rgba(0,0,0,0.1);
 }
 
-
-/* media rule */
+/* ---------------
+   media queries
+   ---------------- */
 @media (max-width: 1000px) {
   .filters-container {
     width: 90%;         
     max-width: 100%;     
-    margin: 1em auto;    
-    padding: 1.5em 1em; 
+    min-width: 0;
+    padding: 1.5em; 
   }
 
   .filter-form {
     flex-direction: column; 
     align-items: stretch;   
-    gap: 0px;             
+    gap: 15px;             
+  }
+
+  .filter-select {
+      width: 100%;
   }
 
   .filter-btn {
-    width: 100%;          
-    justify-content: center;
+    width: 100%;
+    height: 45px;           
+  }
+
+  .filter-btn {
+    width: 100%;
     height: 45px;           
   }
 }
 
 @media (max-width: 500px) {
   .boss-grid {
-    grid-template-columns: 1fr; 
+      grid-template-columns: 1fr; 
+      padding: 0 10px; 
+    }
+  
+    .boss-card {
+      min-height: auto; 
   }
-
- 
 }

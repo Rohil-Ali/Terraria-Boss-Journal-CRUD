@@ -1,52 +1,70 @@
-/* Section headings */
+
+/* -------------
+main container
+----------------- */
+.content-container {
+    background-color: var(--bg-tertiary);
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+h1 {
+    color: var(--font-color-brown);
+    text-shadow: 2px 2px 0px #000;
+}
+
 .content-container h2 {
     text-align: center;
-    font-size: 1.7em;
-    margin: 2em 0 1em 0;
+    font-size: 2em;
+    color: var(--font-color-brown);
+    text-shadow: 2px 2px 0px #000;
+    margin: 1.5em 0 1em 0;
+    letter-spacing: 1px;
 }
 
-/* About sections */
+/* ------------
+   sections
+   ----------- */
 .about-section {
-    max-width: 900px;
+    background-color: var(--parchment);
+    padding: 40px;
     margin: 0 auto 2em auto;
-
-    background-color: var(--bg-secondary);
-    border: 2px solid var(--border-brown);
-    border-radius: 10px;
-
-    padding: 1.8em 2.2em;
-
-    box-shadow:
-        inset 0 1px 2px rgba(0,0,0,0.15),
-        0 3px 6px rgba(0,0,0,0.2);
+    border: 3px solid rgba(139, 69, 19, 0.2);  
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    max-width: 800px;
 }
 
-/* Paragraph text */
 .about-section p {
-    font-size: 1.15em;
+    font-size: 1.3em;
     line-height: 1.6;
-    font-weight: 600;
+    font-weight: 500;
+    font-style: italic;
+    border-bottom: 1px dashed rgba(90, 74, 47, 0.15);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
 }
- 
 
-/* ---------------------------- */
-/* Responsive */
-/* ---------------------------- */
+.about-section p:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
 
+.about-section p::first-letter {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #8b2323;
+}
+
+/* ----------------
+   media queries
+   ---------------- */
 @media (max-width: 600px) {
-    .content-container h1 {
-        font-size: 1.9em;
+    .content-container {
+        padding: 20px;
     }
 
-    .content-container h2 {
-        font-size: 1.4em;
-    }
-
-    .about-section {
-        padding: 1.4em 1.4em;
-    }
-
-    .about-section p {
-        font-size: 1em;
-    }
+    h1 { font-size: 2.2em; }
+    .content-container h2 { font-size: 1.6em; }
 }
