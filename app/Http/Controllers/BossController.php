@@ -137,37 +137,57 @@ class BossController extends Controller
             }])
             ->orderBy('boss_name');
 
-        // Search
+        // search
         if (!empty($filters['search'])) {
             $query->where('boss_name', 'like', '%' . $filters['search'] . '%');
         }
 
-        // ONLY apply whereHas if at least one pivot filter is active
-        if (
-            (!empty($filters['status']) && $filters['status'] !== 'all') ||
-            (!empty($filters['difficulty'])) ||
-            (!empty($filters['favourite']))
-        ) {
+        // status filter
+        if (!empty($filters['status']) && $filters['status'] !== 'all') {
+
+            // chceking for defeated bosses
+            if ($filters['status'] === 'defeated') {
+                $query->whereHas('users', function ($q) {
+                    $q->where('users.id', auth()->id())
+                    ->where('boss_user.defeated', true);
+                });
+            }
+
+            // checking for undefeated bosses
+            if ($filters['status'] === 'undefeated') {
+                $query->where(function ($q) {
+                    $q->whereDoesntHave('users', function ($uq) {
+                        $uq->where('users.id', auth()->id());
+                    })
+                    ->orWhereHas('users', function ($uq) {
+                        $uq->where('users.id', auth()->id())
+                        ->where('boss_user.defeated', false);
+                    });
+                });
+            }
+        }
+
+        // difficulty filter
+        if (!empty($filters['difficulty'])) {
             $query->whereHas('users', function ($q) use ($filters) {
-
-                $q->where('users.id', auth()->id());
-
-                if (!empty($filters['status']) && $filters['status'] !== 'all') {
-                    $q->where('boss_user.defeated', $filters['status'] === 'defeated');
-                }
-
-                if (!empty($filters['difficulty'])) {
-                    $q->where('boss_user.difficulty_rating', $filters['difficulty']);
-                }
-
-                if (!empty($filters['favourite'])) {
-                    $q->where('boss_user.favourite', 1);
-                }
+                $q->where('users.id', auth()->id())
+                ->where('boss_user.difficulty_rating', $filters['difficulty']);
             });
         }
 
-        return $query->paginate($perPage)->appends($filters);
+        // favourite filter
+        if (!empty($filters['favourite'])) {
+            $query->whereHas('users', function ($q) {
+                $q->where('users.id', auth()->id())
+                ->where('boss_user.favourite', true);
+            });
+        }
+
+        return $query
+            ->paginate($perPage)
+            ->appends($filters);
     }
+
 
 
 }

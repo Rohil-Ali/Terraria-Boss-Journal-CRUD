@@ -16,13 +16,7 @@ function FavouriteCard({ boss }) {
   return (
     <a href={`/bosses/${boss.id}`} className="fav-card">
       {/* Dark overlay on hover */}
-      <div className="fav-content">
-        <img 
-            src={`/images/bosses/${boss.image_filename}`} 
-            alt={boss.boss_name}
-            className="fav-image"
-        />
-        
+      <div className="fav-content"> 
         <p className="fav-name">
             {boss.boss_name}
         </p>
@@ -107,15 +101,28 @@ function Dashboard({ stats, favourites }) {
   );
 }
 
-const root = document.getElementById("dashboard-root");
+function mountDashboard() {
+    const root = document.getElementById("dashboard-root");
 
-if (root) {
-  const stats = JSON.parse(root.dataset.stats);
-  const favourites = JSON.parse(root.dataset.favourites);
+    if (!root) return;
 
-  createRoot(root).render(
-    <React.StrictMode>
-        <Dashboard stats={stats} favourites={favourites} />
-    </React.StrictMode>
-  );
+    if (root._reactRootContainer) return;
+
+    try {
+        const stats = JSON.parse(root.dataset.stats);
+        const favourites = JSON.parse(root.dataset.favourites);
+
+        createRoot(root).render(
+            <React.StrictMode>
+                <Dashboard stats={stats} favourites={favourites} />
+            </React.StrictMode>
+        );
+    } catch (error) {
+        console.error("Failed to mount React Dashboard:", error);
+    }
 }
+
+mountDashboard();
+
+document.addEventListener('turbo:load', mountDashboard);
+document.addEventListener('turbolinks:load', mountDashboard);

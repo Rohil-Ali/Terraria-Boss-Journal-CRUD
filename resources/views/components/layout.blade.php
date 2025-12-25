@@ -9,7 +9,6 @@
     <title>{{$title}}</title>
     <meta http-equiv="content-type" content="text/html;charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- <link rel="preload" href="/fonts/AndyBold.OTF" as="font" type="font/otf" crossorigin> -->
     <link rel="preload" as="image" href="/images/bg/background.webp"/>
     <!-- main css file for the page -->
     <link href="{{asset('css/style.css')}}" type="text/css" rel="stylesheet" />
@@ -20,7 +19,6 @@
     
   </head>
   <body>
-    <div class="site-background"></div>
     <nav class='main-nav'>
 
       <!-- user information -->

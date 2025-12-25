@@ -159,13 +159,18 @@
 }
 
 .fav-card {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background-color: var(--parchment);
     border: 4px solid var(--border-brown);
     border-radius: 12px;
     text-decoration: none;
     overflow: hidden;
     position: relative;
+
+    min-height: 110px;
     
     box-shadow: 0 6px 0 rgba(0,0,0,0.1);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -178,20 +183,9 @@
 }
 
 .fav-content {
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-}
-
-/* boss image */
-.fav-image {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    filter: drop-shadow(0 4px 2px rgba(0,0,0,0.3));
-    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 20px 30px; 
+    width: 100%;
+    text-align: center;
 }
 
 .fav-card:hover .fav-image {
@@ -199,11 +193,11 @@
 }
 
 .fav-name {
-    font-size: 1.4em;
+    font-size: 1.6em; 
     font-weight: bold;
     color: var(--text-dark);
-    text-align: center;
     line-height: 1.2;
+    display: inline-block;
 }
 
 .fav-card::after {

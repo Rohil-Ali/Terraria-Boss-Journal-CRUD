@@ -126,13 +126,10 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  
   background-color: var(--bg-secondary); 
   border: 4px solid var(--border-brown);
   border-radius: 12px;
-  
   box-shadow: 0 6px 0 rgba(0,0,0,0.2), 0 10px 10px rgba(0,0,0,0.3);
-  
   padding: 18px;
   min-height: 240px;
   text-decoration: none;
@@ -145,13 +142,17 @@
   background-color: var(--btn-hover); 
 }
 
+.boss-card-section-1 {
+    text-align: center; 
+    width: 100%;
+}
+
 .boss-card-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   gap: 10px;
   margin-bottom: 15px;
-  
   border-bottom: 2px dashed rgba(90, 74, 47, 0.4);
   padding-bottom: 10px;
 }
@@ -164,8 +165,8 @@
 }
 
 .boss-card-header h3 {
-  font-size: 1.3em;
-  margin: 0;
+  font-size: 1.5em;
+  margin: 0.5;
   color: #3b2f1a;
 }
 
