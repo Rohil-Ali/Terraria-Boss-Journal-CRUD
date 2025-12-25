@@ -59,7 +59,7 @@
 
 .weakness-name::before {
   content: "✦ ";
-  color: #8b2323; /* Dark Red Star */
+  color: #8b2323; 
   text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
   font-size: 0.8em;
   opacity: 0.7;
@@ -71,11 +71,9 @@
     position: absolute;     
     bottom: -5px;            
     right: 0px;            
-    
     font-size: 1.8em;      
-    color: #8b2323; /* Dark Red Arrow */
+    color: #8b2323; 
     text-shadow: 1px 1px 0 rgba(255,255,255,0.2);
-    
     opacity: 0.7;          
     transition: transform 0.2s ease, opacity 0.2s ease;
 }

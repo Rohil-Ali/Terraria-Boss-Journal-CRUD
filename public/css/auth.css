@@ -76,14 +76,12 @@ h1 {
   transition: border-color 0.2s, background-color 0.2s;
 }
 
-/* Input focus state for better accessibility */
 .form-input:focus {
   outline: none;
   border-color: var(--text-dark);
   background-color: #fff;
 }
 
-/* Placeholder text styling */
 .form-input::placeholder {
   color: var(--text-dark);
 }

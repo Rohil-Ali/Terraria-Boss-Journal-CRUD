@@ -6,15 +6,7 @@ use App\Models\Weakness;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
-{
-
-
-    function Dashboard()
-    {
-
-    }
-
-   
+{  
 
     function about()
     {

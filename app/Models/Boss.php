@@ -17,8 +17,6 @@ class Boss extends Model
         return $this->belongsTo(Weakness::class);
     }
 
-    
-
     public const BIOMES = ['forest', 'desert', 'snow', 'jungle', 'corruption', 'crimson',
         'hallow', 'ocean', 'underground', 'cavern', 'mushroom',
         'underground-desert', 'underworld', 'dungeon', 'temple',

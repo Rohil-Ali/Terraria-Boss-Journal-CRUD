@@ -5,29 +5,32 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\WeaknessController;
 use App\Http\Controllers\BossJournalController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 // Homapage
 Route::get('/', function () {
     if (auth::check()) {
-        return redirect('/bosses');
+        return redirect('/dashboard');
     }
     return redirect('/login');
 });
 
 
 // login/logout
-Route::get('/login', [AuthController::class, 'index'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::middleware('guest')->group(function () { 
+    Route::get('/login', [AuthController::class, 'index'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
 Route::post('/logout', [AuthController::class, 'logout']);
 
 // register
 Route::post('/register', [AuthController::class, 'register']);
 
-// --------------------------------------------------
+// ---------------
 // Public pages
-// --------------------------------------------------
+// ---------------
 
 // weaknesses
 Route::get('/weaknesses', [WeaknessController::class, 'weaknessesIndex']);
@@ -40,7 +43,7 @@ Route::get('/about', [PageController::class, 'about']);
 Route::middleware('auth.message')->group(function () {
     Route::get('/bosses', [BossController::class, 'index'])->name('bosses.index');
     Route::get('/bosses/{boss}', [BossController::class, 'show'])->whereNumber('boss');
-
+    Route::get('/dashboard', [DashboardController::class, 'dashboard']);
     Route::post('/bosses/{boss}/journal', [BossJournalController::class, 'storeOrUpdate'])->whereNumber('boss');
 });
 

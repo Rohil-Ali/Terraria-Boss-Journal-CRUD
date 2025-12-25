@@ -17,6 +17,17 @@ class User extends Authenticatable
             ->withTimestamps();
     }
     
+
+      public function defeatedBossesCount(): int
+    {
+        return $this->bosses()->wherePivot('defeated', true)->count();
+    }
+
+    public function favouriteBosses(int $limit = 3)
+    {
+        return $this->bosses()->wherePivot('favourite', true)->limit($limit)->get();
+    }
+    
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 

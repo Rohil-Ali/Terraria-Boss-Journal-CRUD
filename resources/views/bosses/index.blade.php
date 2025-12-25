@@ -4,12 +4,11 @@
 
         @if (!empty($filters['search']))
             <h2 class="search-results">Search results for "{{ $filters['search'] }}"</h2>
-        @endif
-
+        @endif        
+        
         <!-- filters form -->
         <div class="filters-container">
             <form method="GET" action="/bosses" class="filter-form">
-
                 <!-- Status -->
                 <div class="filter-group">
                     <label for="status" class="filter-label">Filter By Status:</label>
