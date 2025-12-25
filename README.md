@@ -331,3 +331,12 @@ Automated tests could be added in the future using Laravel feature tests.
 ## Conclusion
 
 This project successfully extends the Assignment 1 application by implementing advanced Laravel features, improved relational database design, authentication and authorisation, relationship-aware filtering, responsive styling, and JavaScript-driven interactivity. The application demonstrates a solid understanding of modern web development practices while remaining focused on the learning objectives of the module.
+
+---
+
+## References
+
+* Terraria Wiki. (2022). Terraria Bosses. Terraria Wiki. https://terraria.wiki.gg/wiki/Bosses
+* SVG Repo. (n.d.). vector icons. SVG Repo. https://www.svgrepo.com/vectors
+* Laravel. (n.d.). Authentication — Laravel 12.x Documentation. Laravel. https://laravel.com/docs/12.x/authentication
+* React. (n.d.). Learn React. React. https://react.dev/learn
