@@ -18,7 +18,7 @@ class User extends Authenticatable
     }
     
 
-      public function defeatedBossesCount(): int
+    public function defeatedBossesCount(): int
     {
         return $this->bosses()->wherePivot('defeated', true)->count();
     }
